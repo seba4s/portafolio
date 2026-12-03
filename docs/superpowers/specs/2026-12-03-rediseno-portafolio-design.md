@@ -192,7 +192,9 @@ cursor, guiño a la referencia 2).
 
 ### 7.8 Contacto y footer
 Llamado grande ("¿Hablamos?"), email copiable con un clic (toast de confirmación),
-links a GitHub/LinkedIn, botón CV. Se mantiene el formulario actual si existe y funciona.
+botón "Escribir correo" (`mailto:`), links a GitHub/LinkedIn, botón CV.
+**El formulario actual se elimina** (decisión del usuario): hoy simula el envío y no manda
+nada; no se conecta a ningún servicio externo.
 
 ## 8. i18n
 Todos los textos nuevos en **es, en, pt y fr**. Español y inglés redactados con cuidado;
@@ -223,3 +225,11 @@ sin traducir.
 - Rol en StreamChat y rol individual en Consumo de Energía.
 - Capturas/imágenes de cada proyecto (si no, se usan portadas diseñadas).
 - Confirmar si CODEX entra aunque sea del semestre anterior (por defecto: sí).
+
+## 12. Decisiones tomadas por el diseñador (revisar)
+- Tokens de color y versión oliva `#587000` (contraste 4,99:1 sobre `#F4F1EA`).
+- Cifras de "Sobre mí": solo atribuibles al usuario.
+- Vista de detalle con `?proyecto=<slug>` + `history.pushState`.
+- Orden de secciones y de proyectos (§7, §7.4).
+- Testimonios y Experiencia se mantienen con contenido actual y nuevo estilo.
+- Cursor personalizado solo con puntero fino; reveal automático en táctil.
