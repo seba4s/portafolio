@@ -19,7 +19,7 @@ let chromium
 try {
   ;({ chromium } = require('playwright'))
 } catch {
-  console.error('No se encontró "playwright". Instálalo (npm i -D playwright && npx playwright install chromium).')
+  console.error('No se encontró "playwright". Ejecuta npm install (y npx playwright install chromium si falta el navegador).')
   process.exit(1)
 }
 
