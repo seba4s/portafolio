@@ -244,6 +244,7 @@ export const translations = {
       ringTopology: "Topología en anillo"
     },
     experience: {
+      title: 'Experiencia',
       timelineTitle: 'Trayectoria',
       stackTitle: 'Stack tecnológico',
       stackIntro: 'Dominio de tecnologías modernas para el desarrollo de aplicaciones web completas y escalables.',
@@ -264,6 +265,8 @@ export const translations = {
       timeline3Description: 'Desarrollo de aplicaciones web completas para clientes locales, desde la concepción hasta el despliegue.',
     },
     testimonials: {
+      title: 'Testimonios',
+      subtitle: 'Lo que dicen quienes han trabajado conmigo.',
       role1: 'Compañero de equipo - Universidad',
       text1:
         'Tuve el placer de trabajar con Sebastian en el desarrollo de ONE GAME y otros proyectos universitarios. Su habilidad para resolver problemas complejos, su dedicación al código limpio y su capacidad de trabajo en equipo son excepcionales. Sebastian siempre aporta ideas innovadoras y se compromete al 100% con cada proyecto. Es un desarrollador talentoso y un excelente compañero de equipo.',
@@ -544,6 +547,7 @@ export const translations = {
       ringTopology: "Ring topology"
     },
     experience: {
+      title: 'Experience',
       timelineTitle: 'Journey',
       stackTitle: 'Technology stack',
       stackIntro: 'Strong command of modern technologies for building complete and scalable web applications.',
@@ -564,6 +568,8 @@ export const translations = {
       timeline3Description: 'Built complete web applications for local clients, from conception to deployment.',
     },
     testimonials: {
+      title: 'Testimonials',
+      subtitle: 'What people say after working with me.',
       role1: 'Teammate - University',
       text1:
         'I had the pleasure of working with Sebastian on ONE GAME and other university projects. His ability to solve complex problems, dedication to clean code, and teamwork skills are exceptional. Sebastian consistently brings innovative ideas and gives 100% to every project. He is a talented developer and an excellent teammate.',
@@ -844,6 +850,7 @@ export const translations = {
       ringTopology: "Topologia em anel"
     },
     experience: {
+      title: 'Experiência',
       timelineTitle: 'Trajetoria',
       stackTitle: 'Stack tecnologico',
       stackIntro: 'Dominio de tecnologias modernas para desenvolver aplicacoes web completas e escalaveis.',
@@ -853,26 +860,28 @@ export const translations = {
       timeline1Title: 'Engenharia de Software',
       timeline1Org: 'Universidade',
       timeline1Period: '2022 - Presente',
-      timeline1Description: 'Formacao academica em desenvolvimento de software, algoritmos, estruturas de dados e arquitetura de sistemas.',
+      timeline1Description: 'Formação acadêmica em desenvolvimento de software, algoritmos, estruturas de dados e arquitetura de sistemas.',
       timeline2Title: 'Desenvolvedor Frontend',
-      timeline2Org: 'Projeto academico',
+      timeline2Org: 'Projeto acadêmico',
       timeline2Period: '2024',
-      timeline2Description: 'Desenvolvimento de interfaces modernas usando React e Tailwind CSS para projetos universitarios.',
+      timeline2Description: 'Desenvolvimento de interfaces modernas usando React e Tailwind CSS para projetos universitários.',
       timeline3Title: 'Desenvolvedor Full Stack',
       timeline3Org: 'Freelance',
       timeline3Period: '2023 - 2024',
-      timeline3Description: 'Desenvolvimento de aplicacoes web completas para clientes locais, da concepcao ao deploy.',
+      timeline3Description: 'Desenvolvimento de aplicações web completas para clientes locais, da concepção ao deploy.',
     },
     testimonials: {
+      title: 'Depoimentos',
+      subtitle: 'O que dizem as pessoas que trabalharam comigo.',
       role1: 'Colega de equipe - Universidade',
       text1:
-        'Tive o prazer de trabalhar com Sebastian no desenvolvimento do ONE GAME e em outros projetos universitarios. Sua habilidade para resolver problemas complexos, dedicacao a codigo limpo e capacidade de trabalho em equipe sao excepcionais. Sebastian sempre traz ideias inovadoras e se compromete 100% com cada projeto. E um desenvolvedor talentoso e um excelente colega.',
-      role2: 'Gestora - Veterinaria Clinican',
+        'Tive o prazer de trabalhar com Sebastian no desenvolvimento do ONE GAME e em outros projetos universitários. Sua habilidade para resolver problemas complexos, dedicação a código limpo e capacidade de trabalho em equipe são excepcionais. Sebastian sempre traz ideias inovadoras e se compromete 100% com cada projeto. É um desenvolvedor talentoso e um excelente colega.',
+      role2: 'Gestora - Veterinária Clinican',
       text2:
-        'Sebastian cuidou de forma exemplar da administracao do nosso banco de dados e do desenvolvimento do site principal da nossa clinica veterinaria. Seu trabalho no sistema de gestao de pets para o servico de banho e tosa foi impecavel, demonstrando profissionalismo, responsabilidade e grande capacidade tecnica. E um desenvolvedor confiavel e comprometido com a excelencia.',
-      role3: 'Colaborador - Projetos universitarios',
+        'Sebastian cuidou de forma exemplar da administração do nosso banco de dados e do desenvolvimento do site principal da nossa clínica veterinária. Seu trabalho no sistema de gestão de pets para o serviço de banho e tosa foi impecável, demonstrando profissionalismo, responsabilidade e grande capacidade técnica. É um desenvolvedor confiável e comprometido com a excelência.',
+      role3: 'Colaborador - Projetos universitários',
       text3:
-        'Colaborar com Sebastian em diversos projetos universitarios foi uma experiencia muito valiosa. Seu profissionalismo, conhecimento tecnico e habilidade para trabalhar sob pressao se destacam. Ele esta sempre disposto a compartilhar conhecimento e apoiar a equipe. Sua abordagem metodica e atencao aos detalhes garantem resultados de alta qualidade em cada projeto.',
+        'Colaborar com Sebastian em diversos projetos universitários foi uma experiência muito valiosa. Seu profissionalismo, conhecimento técnico e habilidade para trabalhar sob pressão se destacam. Ele está sempre disposto a compartilhar conhecimento e apoiar a equipe. Sua abordagem metódica e atenção aos detalhes garantem resultados de alta qualidade em cada projeto.',
     },
     contact: {
       title: 'Vamos conversar?',
@@ -1144,35 +1153,38 @@ export const translations = {
       ringTopology: "Topologie en anneau"
     },
     experience: {
+      title: 'Expérience',
       timelineTitle: 'Parcours',
       stackTitle: 'Stack technologique',
       stackIntro: 'Maitrise des technologies modernes pour developper des applications web completes et evolutives.',
       groupFrontend: 'Frontend',
       groupBackendData: 'Backend et donnees',
       groupTools: 'Outils',
-      timeline1Title: 'Ingenierie logicielle',
-      timeline1Org: 'Universite',
-      timeline1Period: '2022 - Present',
-      timeline1Description: 'Formation academique en developpement logiciel, algorithmes, structures de donnees et architecture des systemes.',
-      timeline2Title: 'Developpeur Frontend',
-      timeline2Org: 'Projet academique',
+      timeline1Title: 'Ingénierie logicielle',
+      timeline1Org: 'Université',
+      timeline1Period: '2022 - Présent',
+      timeline1Description: 'Formation académique en développement logiciel, algorithmes, structures de données et architecture des systèmes.',
+      timeline2Title: 'Développeur Frontend',
+      timeline2Org: 'Projet académique',
       timeline2Period: '2024',
-      timeline2Description: 'Developpement d interfaces modernes avec React et Tailwind CSS pour des projets universitaires.',
-      timeline3Title: 'Developpeur Full Stack',
+      timeline2Description: 'Développement d\'interfaces modernes avec React et Tailwind CSS pour des projets universitaires.',
+      timeline3Title: 'Développeur Full Stack',
       timeline3Org: 'Freelance',
       timeline3Period: '2023 - 2024',
-      timeline3Description: 'Developpement d applications web completes pour des clients locaux, de la conception au deploiement.',
+      timeline3Description: 'Développement d\'applications web complètes pour des clients locaux, de la conception au déploiement.',
     },
     testimonials: {
-      role1: 'Coequipier - Universite',
+      title: 'Témoignages',
+      subtitle: 'Ce que disent les personnes qui ont travaillé avec moi.',
+      role1: 'Coéquipier - Université',
       text1:
-        'J ai eu le plaisir de travailler avec Sebastian sur ONE GAME et d autres projets universitaires. Sa capacite a resoudre des problemes complexes, son engagement envers un code propre et son esprit d equipe sont exceptionnels. Sebastian apporte toujours des idees innovantes et s investit a 100% dans chaque projet. C est un developpeur talentueux et un excellent coequipier.',
-      role2: 'Responsable - Clinique veterinaire Clinican',
+        'J\'ai eu le plaisir de travailler avec Sebastian sur ONE GAME et d\'autres projets universitaires. Sa capacité à résoudre des problèmes complexes, son engagement envers un code propre et son esprit d\'équipe sont exceptionnels. Sebastian apporte toujours des idées innovantes et s\'investit à 100 % dans chaque projet. C\'est un développeur talentueux et un excellent coéquipier.',
+      role2: 'Responsable - Clinique vétérinaire Clinican',
       text2:
-        'Sebastian a gere de facon exemplaire l administration de notre base de donnees ainsi que le developpement du site principal de notre clinique veterinaire. Son travail sur le systeme de gestion des animaux pour le service de toilettage a ete impeccable, montrant professionnalisme, responsabilite et forte competence technique. C est un developpeur fiable et engage envers l excellence.',
+        'Sebastian a géré de façon exemplaire l\'administration de notre base de données ainsi que le développement du site principal de notre clinique vétérinaire. Son travail sur le système de gestion des animaux pour le service de toilettage a été impeccable, montrant professionnalisme, responsabilité et forte compétence technique. C\'est un développeur fiable et engagé envers l\'excellence.',
       role3: 'Collaborateur - Projets universitaires',
       text3:
-        'Collaborer avec Sebastian sur differents projets universitaires a ete tres enrichissant. Son professionnalisme, ses connaissances techniques et sa capacite a travailler sous pression se distinguent. Il est toujours pret a partager ses connaissances et soutenir l equipe. Son approche methodique et son attention au detail garantissent des resultats de haute qualite dans chaque projet.',
+        'Collaborer avec Sebastian sur différents projets universitaires a été très enrichissant. Son professionnalisme, ses connaissances techniques et sa capacité à travailler sous pression se distinguent. Il est toujours prêt à partager ses connaissances et à soutenir l\'équipe. Son approche méthodique et son attention au détail garantissent des résultats de haute qualité dans chaque projet.',
     },
     contact: {
       title: 'On en parle ?',

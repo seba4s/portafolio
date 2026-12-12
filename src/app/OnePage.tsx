@@ -1,9 +1,9 @@
 import { Hero } from './components/hero/Hero';
-import { AboutPage } from './pages/AboutPage';
+import { AboutSection } from './components/about/AboutSection';
 import { ProjectsSection } from './components/projects/ProjectsSection';
 import { SkillsKeyboard } from './components/skills/SkillsKeyboard';
-import { ExperiencePage } from './pages/ExperiencePage';
-import { TestimonialsPage } from './pages/TestimonialsPage';
+import { ExperienceSection } from './components/experience/ExperienceSection';
+import { TestimonialsSection } from './components/testimonials/TestimonialsSection';
 import { ContactPage } from './pages/ContactPage';
 import { Navbar } from './components/nav/Navbar';
 import { Footer } from './components/Footer';
@@ -41,7 +41,7 @@ function OnePage() {
           <Hero />
         </section>
         <SectionFadeIn id="sobre-mi">
-          <AboutPage />
+          <AboutSection />
         </SectionFadeIn>
         <SectionFadeIn id="proyectos">
           <ProjectsSection />
@@ -50,10 +50,10 @@ function OnePage() {
           <SkillsKeyboard />
         </SectionFadeIn>
         <SectionFadeIn id="experiencia">
-          <ExperiencePage />
+          <ExperienceSection />
         </SectionFadeIn>
         <SectionFadeIn id="testimonios">
-          <TestimonialsPage />
+          <TestimonialsSection />
         </SectionFadeIn>
         <SectionFadeIn id="contacto">
           <ContactPage />
