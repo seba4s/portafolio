@@ -1,4 +1,4 @@
-import type { PointerEvent } from 'react'
+import { useRef, type PointerEvent } from 'react'
 import { motion, useMotionTemplate, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { Project, ProjectSlug } from '../../data/projects'
 import { useTranslations } from '../../i18n/translations'
@@ -25,6 +25,12 @@ export function FeaturedProject({ project, onOpen }: FeaturedProjectProps) {
   const fine = useFinePointer()
   const interactive = fine && !reduced
   const headingId = `project-${project.slug}-title`
+  const ctaRef = useRef<HTMLButtonElement>(null)
+  // Clic en la portada: el foco pasa a «Ver detalle» para que vuelva a él al cerrar.
+  const openFromCover = () => {
+    ctaRef.current?.focus({ preventScroll: true })
+    onOpen(project.slug)
+  }
 
   const px = useMotionValue(0)
   const py = useMotionValue(0)
@@ -69,7 +75,7 @@ export function FeaturedProject({ project, onOpen }: FeaturedProjectProps) {
         <motion.div
           data-tilt={interactive ? 'on' : 'off'}
           data-cursor=""
-          onClick={() => onOpen(project.slug)}
+          onClick={openFromCover}
           style={interactive ? { rotateX, rotateY, transformStyle: 'preserve-3d' } : undefined}
           className="group relative h-full cursor-pointer overflow-hidden rounded-[1.5rem] border border-line will-change-transform"
         >
@@ -110,6 +116,7 @@ export function FeaturedProject({ project, onOpen }: FeaturedProjectProps) {
 
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
           <button
+            ref={ctaRef}
             type="button"
             onClick={() => onOpen(project.slug)}
             className="group/cta inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 font-mono text-sm text-on-accent transition-transform duration-200 ease-out hover:scale-[1.03] active:scale-[0.98]"

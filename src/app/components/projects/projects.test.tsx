@@ -148,6 +148,38 @@ describe('ProjectsSection', () => {
     expect(document.body.style.overflow).toBe('')
   })
 
+  it('Shift+Tab justo al abrir mantiene el foco dentro del diálogo (va al último enfocable)', async () => {
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: 'Pulso' }))
+    const dialog = screen.getByRole('dialog', { name: 'Pulso' })
+    expect(dialog).toHaveFocus()
+    await user.tab({ shift: true })
+    const focusables = dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
+    expect(focusables[focusables.length - 1]).toHaveFocus()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+
+  it('clic en la portada del destacado abre el detalle y al cerrar el foco vuelve a «Ver detalle»', async () => {
+    const user = setup()
+    const featured = screen.getByRole('article', { name: 'CLINICAN' })
+    await user.click(featured.querySelector('[data-tilt]')!)
+    expect(screen.getByRole('dialog', { name: 'CLINICAN' })).toBeInTheDocument()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(within(featured).getByRole('button', { name: translations.es.projects.viewDetail })).toHaveFocus()
+  })
+
+  it('las métricas no usan <dl> con <dd> sin <dt>', () => {
+    setup()
+    for (const dl of document.querySelectorAll('dl')) {
+      for (const group of dl.children) {
+        const tags = [...group.children].map((c) => c.tagName)
+        expect(tags.includes('DD') ? tags.includes('DT') : true).toBe(true)
+      }
+    }
+  })
+
   it('clic en el fondo cierra el diálogo', async () => {
     const user = setup()
     await user.click(screen.getByRole('button', { name: 'Pulso' }))

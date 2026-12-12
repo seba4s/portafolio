@@ -51,7 +51,9 @@ export function useModal(
       const first = items[0]
       const last = items[items.length - 1]
       const current = document.activeElement
-      if (e.shiftKey && (current === first || !container?.contains(current))) {
+      // Con el foco en el propio contenedor (tabIndex=-1), Shift+Tab saldría del diálogo.
+      const onEdge = current === container || !container?.contains(current)
+      if (e.shiftKey && (current === first || onEdge)) {
         e.preventDefault()
         last.focus()
       } else if (!e.shiftKey && (current === last || !container?.contains(current))) {

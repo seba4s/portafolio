@@ -26,29 +26,29 @@ export function Metrics({ project, size = 'md' }: { project: Project; size?: 'md
   if (project.metrics.length === 0) return null
   const big = size === 'lg'
   return (
-    <dl className={`grid grid-cols-3 border-y border-line ${big ? 'py-5' : 'py-4'}`}>
+    <ul className={`grid grid-cols-3 border-y border-line ${big ? 'py-5' : 'py-4'}`}>
       {project.metrics.map((metric) => {
         const label = resolveText(t, metric.labelKey)
         return (
-          <div key={metric.labelKey} className="flex min-w-0 flex-col justify-end gap-1 border-l border-line pl-3 first:border-l-0 first:pl-0">
+          <li key={metric.labelKey} className="flex min-w-0 flex-col justify-end gap-1 border-l border-line pl-3 first:border-l-0 first:pl-0">
             {metric.value ? (
               <>
-                <dt className="order-2 font-mono text-[11px] leading-snug text-fg-muted">{label}</dt>
-                <dd
-                  className={`order-1 font-mono font-medium leading-none tracking-tight text-fg ${
+                <span
+                  className={`font-mono font-medium leading-none tracking-tight text-fg ${
                     big ? 'text-[clamp(1.75rem,3.2vw,2.75rem)]' : 'text-xl sm:text-2xl'
                   }`}
                 >
                   {metric.value}
-                </dd>
+                </span>
+                <span className="font-mono text-[11px] leading-snug text-fg-muted">{label}</span>
               </>
             ) : (
-              <dd className="font-mono text-[13px] leading-tight text-fg">{label}</dd>
+              <span className="font-mono text-[13px] leading-tight text-fg">{label}</span>
             )}
-          </div>
+          </li>
         )
       })}
-    </dl>
+    </ul>
   )
 }
 
