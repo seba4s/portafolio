@@ -2,14 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { translations } from './translations';
 
 function keyPaths(obj: unknown, prefix = ''): string[] {
-  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return [prefix];
+  if (Array.isArray(obj)) {
+    // Arrays are compared by length and element, so every language keeps the same shape.
+    if (obj.length === 0) return [`${prefix}[]`];
+    return obj.flatMap((v, i) => keyPaths(v, `${prefix}[${i}]`)).sort();
+  }
+  if (obj === null || typeof obj !== 'object') return [prefix];
   return Object.entries(obj as Record<string, unknown>)
     .flatMap(([k, v]) => keyPaths(v, prefix ? `${prefix}.${k}` : k))
     .sort();
 }
 
 function leaves(obj: unknown, prefix = ''): [string, unknown][] {
-  if (obj === null || typeof obj !== 'object' || Array.isArray(obj)) return [[prefix, obj]];
+  if (Array.isArray(obj)) return obj.flatMap((v, i) => leaves(v, `${prefix}[${i}]`));
+  if (obj === null || typeof obj !== 'object') return [[prefix, obj]];
   return Object.entries(obj as Record<string, unknown>).flatMap(([k, v]) =>
     leaves(v, prefix ? `${prefix}.${k}` : k),
   );
