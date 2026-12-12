@@ -1,6 +1,7 @@
 import { Hero } from './components/hero/Hero';
 import { AboutPage } from './pages/AboutPage';
 import { ProjectsSection } from './components/projects/ProjectsSection';
+import { SkillsKeyboard } from './components/skills/SkillsKeyboard';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
 import { ContactPage } from './pages/ContactPage';
@@ -44,6 +45,9 @@ function OnePage() {
         </SectionFadeIn>
         <SectionFadeIn id="proyectos">
           <ProjectsSection />
+        </SectionFadeIn>
+        <SectionFadeIn id="skills">
+          <SkillsKeyboard />
         </SectionFadeIn>
         <SectionFadeIn id="experiencia">
           <ExperiencePage />
