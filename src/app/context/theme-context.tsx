@@ -1,4 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { tokens } from '../design/tokens';
 
 type Theme = 'dark' | 'light';
 
@@ -9,6 +10,7 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+// El script inline de index.html lee la misma clave antes de pintar: mantenerlos sincronizados.
 const THEME_STORAGE_KEY = 'portfolio-theme';
 
 function getInitialTheme(): Theme {
@@ -31,6 +33,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     document.documentElement.classList.toggle('dark', theme === 'dark');
     document.documentElement.setAttribute('data-theme', theme);
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+    // Color de la barra del navegador en móvil; index.html fija el inicial antes de pintar.
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', tokens[theme].bg);
   }, [theme]);
 
   const value = useMemo<ThemeContextValue>(

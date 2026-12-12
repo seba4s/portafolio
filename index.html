@@ -6,6 +6,20 @@
     <title>Sebastián López — Software Developer</title>
     <meta name="description" content="Portafolio de Sebastián López, desarrollador de software: proyectos, skills y experiencia." />
     <meta name="theme-color" content="#0B0B0C" />
+    <script>
+      // Aplica el tema guardado antes de pintar (sin destello oscuro → claro). Refleja theme-context.tsx.
+      ;(function () {
+        var theme = 'dark'
+        try {
+          if (localStorage.getItem('portfolio-theme') === 'light') theme = 'light'
+        } catch (e) {}
+        var root = document.documentElement
+        root.setAttribute('data-theme', theme)
+        root.classList.toggle('dark', theme === 'dark')
+        var meta = document.querySelector('meta[name="theme-color"]')
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F1EA' : '#0B0B0C')
+      })()
+    </script>
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Sebastián López — Software Developer" />
     <meta property="og:description" content="Portafolio de Sebastián López, desarrollador de software: proyectos, skills y experiencia." />
