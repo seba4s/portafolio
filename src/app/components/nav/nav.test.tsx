@@ -99,7 +99,7 @@ describe('Navbar + MenuOverlay', () => {
   it('cambiar idioma actualiza el botón Menú', async () => {
     const user = setup()
     await user.click(screen.getByRole('button', { name: /Menú/ }))
-    await user.click(screen.getByRole('button', { name: 'Inglés' }))
+    await user.click(screen.getByRole('button', { name: /^English/ }))
     await user.keyboard('{Escape}')
     expect(screen.getByRole('button', { name: /^Menu/ })).toBeInTheDocument()
   })
@@ -132,8 +132,36 @@ describe('Navbar + MenuOverlay', () => {
     const user = setup()
     await user.click(screen.getByRole('button', { name: /Menú/ }))
     expect(screen.getByRole('button', { name: /Tema: (Oscuro|Claro)/ })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Inglés' }))
+    await user.click(screen.getByRole('button', { name: /^English/ }))
     expect(screen.getByRole('button', { name: /Theme: (Dark|Light)/ })).toBeInTheDocument()
+  })
+
+  it('los botones de idioma usan endónimos con su lang e incluyen el código visible, en cualquier idioma', async () => {
+    const expected = [
+      ['es', 'Español (ES)'],
+      ['en', 'English (EN)'],
+      ['pt', 'Português (PT)'],
+      ['fr', 'Français (FR)'],
+    ] as const
+    const user = setup()
+    await user.click(screen.getByRole('button', { name: /Menú/ }))
+    for (const ui of ['es', 'fr']) {
+      if (ui === 'fr') await user.click(screen.getByRole('button', { name: 'Français (FR)' }))
+      const group = screen.getByRole('group', { name: ui === 'es' ? 'Idioma' : 'Langue' })
+      const buttons = within(group).getAllByRole('button')
+      expect(buttons.map((b) => [b.getAttribute('lang'), b.getAttribute('aria-label')])).toEqual(expected)
+      buttons.forEach((b) => expect(b.textContent?.toUpperCase()).toBe(b.getAttribute('lang')!.toUpperCase()))
+    }
+  })
+
+  it('el enlace «SL» a inicio incluye su texto visible en el nombre accesible', async () => {
+    const user = setup()
+    const home = screen.getByRole('link', { name: 'SL — Inicio' })
+    expect(home).toHaveTextContent(/^SL/)
+    await user.click(screen.getByRole('button', { name: /Menú/ }))
+    await user.click(screen.getByRole('button', { name: /^English/ }))
+    await user.keyboard('{Escape}')
+    expect(screen.getByRole('link', { name: 'SL — Home' })).toBeInTheDocument()
   })
 
   it('se oculta al bajar y reaparece cuando el foco entra en el header', async () => {
@@ -150,7 +178,7 @@ describe('Navbar + MenuOverlay', () => {
     try {
       scrollTo(400)
       await waitFor(() => expect(header).toHaveAttribute('data-concealed', 'true'))
-      act(() => screen.getByRole('link', { name: 'Inicio' }).focus())
+      act(() => screen.getByRole('link', { name: /^SL/ }).focus())
       expect(header).not.toHaveAttribute('data-concealed')
       act(() => (document.activeElement as HTMLElement).blur())
       expect(header).toHaveAttribute('data-concealed', 'true')

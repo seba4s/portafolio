@@ -9,6 +9,13 @@ import { DURATION, EASE, scrollToSection, usePrefersReducedMotion, useSmoothScro
 import { useModal } from '../../hooks/useModal'
 
 const LANGUAGES: readonly Language[] = ['es', 'en', 'pt', 'fr']
+/** Cada idioma se nombra en sí mismo (con su `lang`), sea cual sea el idioma de la interfaz. */
+const ENDONYMS: Record<Language, string> = {
+  es: 'Español',
+  en: 'English',
+  pt: 'Português',
+  fr: 'Français',
+}
 
 interface MenuOverlayProps {
   open: boolean
@@ -117,7 +124,8 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
               key={code}
               type="button"
               lang={code}
-              aria-label={t.language[code]}
+              // Incluye el código visible para que el nombre contenga la etiqueta (WCAG 2.5.3).
+              aria-label={`${ENDONYMS[code]} (${code.toUpperCase()})`}
               aria-pressed={language === code}
               onClick={() => setLanguage(code)}
               className={`rounded-full border px-3 py-1.5 font-mono text-xs uppercase transition-colors ${

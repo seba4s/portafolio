@@ -94,7 +94,17 @@ describe('Footer', () => {
 
   it('el botón de volver arriba va a inicio', async () => {
     render(<LanguageProvider><Footer /></LanguageProvider>)
-    await userEvent.click(screen.getByRole('button', { name: /inicio|arriba/i }))
+    await userEvent.click(screen.getByRole('button', { name: 'Volver arriba' }))
     expect(scrollToSection).toHaveBeenCalledWith('inicio')
+  })
+
+  it.each([
+    ['en', 'Back to top'],
+    ['pt', 'Voltar ao topo'],
+    ['fr', 'Retour en haut'],
+  ])('en %s el botón de volver arriba se llama «%s»', (lang, name) => {
+    window.localStorage.setItem('portfolio-language', lang)
+    render(<LanguageProvider><Footer /></LanguageProvider>)
+    expect(screen.getByRole('button', { name })).toBeInTheDocument()
   })
 })

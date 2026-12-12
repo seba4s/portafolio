@@ -28,7 +28,7 @@ export function Footer() {
           <button
             type="button"
             onClick={() => scrollToSection('inicio')}
-            aria-label={t.nav.home}
+            aria-label={t.footer.backToTop}
             className="inline-flex size-10 items-center justify-center rounded-full border border-line text-fg transition-transform duration-200 hover:border-fg active:scale-95"
           >
             <ArrowUp aria-hidden size={18} />

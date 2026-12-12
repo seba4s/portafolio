@@ -15,12 +15,6 @@ export const translations = {
       testimonials: 'Testimonios',
       contact: 'Contacto',
     },
-    language: {
-      es: 'Español',
-      en: 'Inglés',
-      pt: 'Portugués',
-      fr: 'Francés',
-    },
     theme: {
       light: 'Claro',
       dark: 'Oscuro',
@@ -237,6 +231,7 @@ export const translations = {
     },
     footer: {
       rights: 'Todos los derechos reservados',
+      backToTop: 'Volver arriba',
     },
   },
   en: {
@@ -252,12 +247,6 @@ export const translations = {
       experience: 'Experience',
       testimonials: 'Testimonials',
       contact: 'Contact',
-    },
-    language: {
-      es: 'Spanish',
-      en: 'English',
-      pt: 'Portuguese',
-      fr: 'French',
     },
     theme: {
       light: 'Light',
@@ -475,6 +464,7 @@ export const translations = {
     },
     footer: {
       rights: 'All rights reserved',
+      backToTop: 'Back to top',
     },
   },
   pt: {
@@ -490,12 +480,6 @@ export const translations = {
       experience: 'Experiência',
       testimonials: 'Depoimentos',
       contact: 'Contato',
-    },
-    language: {
-      es: 'Espanhol',
-      en: 'Inglês',
-      pt: 'Português',
-      fr: 'Francês',
     },
     theme: {
       light: 'Claro',
@@ -713,6 +697,7 @@ export const translations = {
     },
     footer: {
       rights: 'Todos os direitos reservados',
+      backToTop: 'Voltar ao topo',
     },
   },
   fr: {
@@ -728,12 +713,6 @@ export const translations = {
       experience: 'Expérience',
       testimonials: 'Témoignages',
       contact: 'Contact',
-    },
-    language: {
-      es: 'Espagnol',
-      en: 'Anglais',
-      pt: 'Portugais',
-      fr: 'Français',
     },
     theme: {
       light: 'Clair',
@@ -951,6 +930,7 @@ export const translations = {
     },
     footer: {
       rights: 'Tous droits réservés',
+      backToTop: 'Retour en haut',
     },
   },
 };

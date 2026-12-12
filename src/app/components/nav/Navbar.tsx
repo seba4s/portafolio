@@ -44,10 +44,9 @@ export function Navbar() {
             e.preventDefault()
             scrollToSection('inicio')
           }}
-          aria-label={t.nav.home}
           className="font-display text-xl tracking-tight text-fg"
         >
-          SL
+          SL <span className="sr-only">— {t.nav.home}</span>
         </a>
         <div className="flex items-center gap-2">
           <button
