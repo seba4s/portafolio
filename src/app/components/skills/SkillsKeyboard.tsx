@@ -123,63 +123,66 @@ export function SkillsKeyboard() {
 
   return (
     <div className="overflow-x-clip bg-bg px-6 py-24 text-fg md:px-10 md:py-32">
-      <div className="mx-auto grid w-full max-w-[1440px] items-center gap-10 md:gap-14 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-8">
-        <div className="flex flex-col gap-8 md:gap-10">
-          <header className="flex flex-col gap-4">
-            <motion.h2
-              initial={enter}
-              whileInView={shown}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: DURATION.section, ease: EASE }}
-              className="flex items-start gap-3 font-display text-[clamp(3rem,10vw,8.5rem)] font-bold uppercase leading-[0.85] tracking-[-0.05em]"
-            >
-              {t.skills.title}{' '}
-              <span className="mt-[0.2em] font-mono text-[clamp(0.75rem,1.2vw,1rem)] font-normal tracking-normal text-accent-text">
-                ({SKILLS.length})
-              </span>
-            </motion.h2>
-            <p id={hintId} className="font-mono text-sm text-fg-muted md:text-base">
-              {t.skills.hint}
-            </p>
-          </header>
-
-          {/* Pantalla del teclado: en móvil queda fija bajo la navbar mientras se recorre la rejilla. */}
-          <div
-            aria-live="polite"
-            aria-atomic="true"
-            className="skills-readout sticky top-20 z-10 min-h-[8.5rem] rounded-[1.25rem] border border-line bg-surface p-5 md:static md:min-h-[9.5rem] md:p-6"
+      {/*
+        Debajo de xl, cabecera, pantalla y tablero son hermanos en una columna flex: así la pantalla
+        (sticky) puede quedar fija bajo la navbar mientras se recorre todo el tablero. En xl, rejilla
+        de 2 columnas: cabecera y pantalla a la izquierda, tablero a la derecha ocupando ambas filas.
+      */}
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 md:gap-10 xl:grid xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:grid-rows-[1fr_1fr] xl:gap-x-8 xl:gap-y-10">
+        <header className="flex flex-col gap-4 xl:col-start-1 xl:row-start-1 xl:self-end">
+          <motion.h2
+            initial={enter}
+            whileInView={shown}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: DURATION.section, ease: EASE }}
+            className="flex items-start gap-3 font-display text-[clamp(3rem,10vw,8.5rem)] font-bold uppercase leading-[0.85] tracking-[-0.05em]"
           >
-            {current ? (
-              <motion.div
-                key={current.id}
-                initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: DURATION.micro, ease: EASE }}
-                className="flex flex-col gap-2"
-              >
-                <div aria-hidden="true" className="flex items-center gap-3 font-mono text-xs text-fg-muted">
-                  <span className="size-2.5 rounded-[3px] ring-1 ring-line" style={{ backgroundColor: current.color }} />
-                  <span>
-                    {String(active! + 1).padStart(2, '0')}/{TOTAL}
-                  </span>
-                  <kbd className="ml-auto rounded-md border border-line px-2 py-0.5 font-mono text-xs text-fg">
-                    {current.hotkey.toUpperCase()}
-                  </kbd>
-                </div>
-                <p className="font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">{current.label}</p>
-                <p className="text-pretty text-[15px] leading-snug text-fg md:text-base">
-                  {(t.skillItems as Record<string, string>)[current.id]}
-                </p>
-              </motion.div>
-            ) : (
-              <div className="flex h-full flex-col justify-between gap-6">
-                <span aria-hidden="true" className="font-mono text-xs text-fg-muted">
-                  --/{TOTAL}
+            {t.skills.title}{' '}
+            <span className="mt-[0.2em] font-mono text-[clamp(0.75rem,1.2vw,1rem)] font-normal tracking-normal text-accent-text">
+              ({SKILLS.length})
+            </span>
+          </motion.h2>
+          <p id={hintId} className="font-mono text-sm text-fg-muted md:text-base">
+            {t.skills.hint}
+          </p>
+        </header>
+
+        {/* Pantalla del teclado: debajo de xl queda fija bajo la navbar mientras se recorre la rejilla. */}
+        <div
+          aria-live="polite"
+          aria-atomic="true"
+          className="skills-readout sticky top-20 z-10 min-h-[8.5rem] rounded-[1.25rem] border border-line bg-surface p-5 shadow-[0_12px_32px_-12px_var(--bg)] md:min-h-[9.5rem] md:p-6 xl:static xl:col-start-1 xl:row-start-2 xl:self-start xl:shadow-none"
+        >
+          {current ? (
+            <motion.div
+              key={current.id}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: DURATION.micro, ease: EASE }}
+              className="flex flex-col gap-2"
+            >
+              <div aria-hidden="true" className="flex items-center gap-3 font-mono text-xs text-fg-muted">
+                <span className="size-2.5 rounded-[3px] ring-1 ring-line" style={{ backgroundColor: current.color }} />
+                <span>
+                  {String(active! + 1).padStart(2, '0')}/{TOTAL}
                 </span>
-                <p className="text-pretty text-[15px] leading-snug text-fg-muted md:text-base">{t.skills.idle}</p>
+                <kbd className="ml-auto rounded-md border border-line px-2 py-0.5 font-mono text-xs text-fg">
+                  {current.hotkey.toUpperCase()}
+                </kbd>
               </div>
-            )}
-          </div>
+              <p className="font-display text-3xl font-bold tracking-[-0.03em] md:text-4xl">{current.label}</p>
+              <p className="text-pretty text-[15px] leading-snug text-fg md:text-base">
+                {(t.skillItems as Record<string, string>)[current.id]}
+              </p>
+            </motion.div>
+          ) : (
+            <div className="flex h-full flex-col justify-between gap-6">
+              <span aria-hidden="true" className="font-mono text-xs text-fg-muted">
+                --/{TOTAL}
+              </span>
+              <p className="text-pretty text-[15px] leading-snug text-fg-muted md:text-base">{t.skills.idle}</p>
+            </div>
+          )}
         </div>
 
         <motion.div
@@ -190,7 +193,7 @@ export function SkillsKeyboard() {
           transition={{ duration: DURATION.section, ease: EASE, delay: 0.1 }}
           onPointerMove={onPointerMove}
           onPointerLeave={resetTilt}
-          className="kb-stage"
+          className="kb-stage xl:col-start-2 xl:row-span-2 xl:row-start-1"
         >
           <div className="kb-board" role="group" aria-label={t.skills.keyboardLabel} aria-describedby={hintId}>
             {SKILLS.map((skill, i) => (

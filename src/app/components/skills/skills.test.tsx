@@ -77,6 +77,12 @@ describe('SkillsKeyboard', () => {
     })
   })
 
+  it('la pantalla y el tablero comparten contenedor (la pantalla puede quedar fija mientras se recorre la rejilla en móvil)', () => {
+    setup()
+    const group = screen.getByRole('group', { name: es.skills.keyboardLabel })
+    expect(liveRegion().parentElement).toContainElement(group)
+  })
+
   it('roving tabindex: solo una tecla es tabulable y ArrowRight/ArrowLeft recorren la fila', async () => {
     const user = setup()
     const buttons = keys()
