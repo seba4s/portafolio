@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
-import { motion } from 'motion/react'
+import { motion, useInView } from 'motion/react'
 import { SKILLS, SKILL_COLUMNS } from '../../data/skills'
 import { useTranslations } from '../../i18n/translations'
 import { DURATION, EASE, useFinePointer, usePrefersReducedMotion } from '../../motion'
@@ -47,7 +47,8 @@ function nextIndex(key: string, index: number, cols: number): number | null | un
 /**
  * Teclado de skills en CSS 3D: rejilla isométrica de keycaps (plana y apenas inclinada en
  * móvil). Cada tecla se presiona con clic/toque, con Enter/Espacio o con su letra desde el
- * teclado físico; la frase de la última tecla presionada se anuncia en una región `aria-live`.
+ * teclado físico (solo con la sección en pantalla); la frase de la última tecla presionada se
+ * anuncia en una región `aria-live`.
  */
 export function SkillsKeyboard() {
   const t = useTranslations()
@@ -61,6 +62,10 @@ export function SkillsKeyboard() {
   const [focusIndex, setFocusIndex] = useState(0)
   const keyRefs = useRef<(HTMLButtonElement | null)[]>([])
   const stageRef = useRef<HTMLDivElement>(null)
+  const rootRef = useRef<HTMLDivElement>(null)
+  // Las hotkeys solo escuchan con la sección en pantalla (banda central del viewport), para no
+  // reaccionar a letras tecleadas mientras se lee otra parte de la página.
+  const inView = useInView(rootRef, { margin: '-20% 0px -20% 0px' })
   const frame = useRef(0)
   const hintId = useId()
 
@@ -70,6 +75,7 @@ export function SkillsKeyboard() {
   }, [])
 
   useEffect(() => {
+    if (!inView) return
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.repeat || e.defaultPrevented || e.key.length !== 1) return
       const index = INDEX_BY_HOTKEY.get(e.key.toLowerCase())
@@ -81,7 +87,7 @@ export function SkillsKeyboard() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [press])
+  }, [press, inView])
 
   const resetTilt = useCallback(() => {
     cancelAnimationFrame(frame.current)
@@ -122,7 +128,7 @@ export function SkillsKeyboard() {
   const shown = reduced ? { opacity: 1 } : { opacity: 1, y: 0 }
 
   return (
-    <div className="overflow-x-clip bg-bg px-6 py-24 text-fg md:px-10 md:py-32">
+    <div ref={rootRef} data-skills-root="" className="overflow-x-clip bg-bg px-6 py-24 text-fg md:px-10 md:py-32">
       {/*
         Debajo de xl, cabecera, pantalla y tablero son hermanos en una columna flex: así la pantalla
         (sticky) puede quedar fija bajo la navbar mientras se recorre todo el tablero. En xl, rejilla

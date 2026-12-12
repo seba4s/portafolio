@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { mockMatchMedia } from '../../../test/setup'
+import { mockMatchMedia, setIntersecting } from '../../../test/setup'
 import { LanguageProvider } from '../../context/language-context'
 import { contrastRatio } from '../../design/contrast'
 import { SKILLS, SKILL_COLUMNS } from '../../data/skills'
@@ -11,7 +11,8 @@ import { SkillsKeyboard } from './SkillsKeyboard'
 const es = translations.es
 const REACT = SKILLS.find((s) => s.id === 'react')!
 
-function setup() {
+/** Monta el teclado; por defecto simula que la sección está en pantalla (las hotkeys solo escuchan ahí). */
+function setup({ inView = true }: { inView?: boolean } = {}) {
   const user = userEvent.setup()
   render(
     <LanguageProvider>
@@ -19,7 +20,14 @@ function setup() {
       <SkillsKeyboard />
     </LanguageProvider>,
   )
+  if (inView) act(() => setIntersecting(true, skillsRoot()))
   return user
+}
+
+function skillsRoot() {
+  const root = document.querySelector('[data-skills-root]')
+  expect(root).not.toBeNull()
+  return root as Element
 }
 
 function keys() {
@@ -141,6 +149,23 @@ describe('SkillsKeyboard', () => {
     // El foco no se roba: sigue en body, pero la tecla queda como punto de entrada del Tab.
     expect(document.body).toHaveFocus()
     expect(react).toHaveAttribute('tabindex', '0')
+  })
+
+  it('fuera de pantalla las hotkeys no hacen nada; al entrar escuchan y al salir dejan de hacerlo', async () => {
+    const user = setup({ inView: false })
+    const react = screen.getByRole('button', { name: REACT.label })
+    const python = screen.getByRole('button', { name: 'Python' })
+    await user.keyboard(REACT.hotkey)
+    expect(react).not.toHaveAttribute('data-pressed', 'true')
+
+    act(() => setIntersecting(true, skillsRoot()))
+    await user.keyboard(REACT.hotkey)
+    expect(react).toHaveAttribute('data-pressed', 'true')
+
+    act(() => setIntersecting(false, skillsRoot()))
+    await user.keyboard('p')
+    expect(python).not.toHaveAttribute('data-pressed', 'true')
+    expect(react).toHaveAttribute('data-pressed', 'true')
   })
 
   it('si el foco ya está en el teclado, la hotkey lo lleva a la tecla presionada', async () => {
