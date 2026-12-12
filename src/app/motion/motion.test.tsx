@@ -1,0 +1,69 @@
+import { act, render, renderHook, screen } from '@testing-library/react'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { mockMatchMedia } from '../../test/setup'
+
+const lenisInstances: { destroy: ReturnType<typeof vi.fn>; raf: ReturnType<typeof vi.fn> }[] = []
+vi.mock('lenis', () => ({
+  default: vi.fn().mockImplementation(() => {
+    const inst = { destroy: vi.fn(), raf: vi.fn(), scrollTo: vi.fn() }
+    lenisInstances.push(inst)
+    return inst
+  }),
+}))
+
+import Lenis from 'lenis'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion'
+import { SmoothScroll } from './SmoothScroll'
+import { CustomCursor } from './CustomCursor'
+
+const RM = '(prefers-reduced-motion: reduce)'
+const FINE = '(pointer: fine)'
+
+beforeEach(() => {
+  vi.mocked(Lenis).mockClear()
+  lenisInstances.length = 0
+})
+
+describe('usePrefersReducedMotion', () => {
+  it('devuelve true con movimiento reducido y reacciona a change', () => {
+    const mm = mockMatchMedia({ [RM]: true })
+    const { result } = renderHook(() => usePrefersReducedMotion())
+    expect(result.current).toBe(true)
+    act(() => mm.setMatches(RM, false))
+    expect(result.current).toBe(false)
+  })
+})
+
+describe('SmoothScroll', () => {
+  it('no instancia Lenis con movimiento reducido', () => {
+    mockMatchMedia({ [RM]: true })
+    render(<SmoothScroll><p>hola</p></SmoothScroll>)
+    expect(screen.getByText('hola')).toBeInTheDocument()
+    expect(Lenis).not.toHaveBeenCalled()
+  })
+
+  it('instancia Lenis con movimiento normal y lo destruye al desmontar', () => {
+    mockMatchMedia({ [RM]: false })
+    const { unmount } = render(<SmoothScroll><p>hola</p></SmoothScroll>)
+    expect(Lenis).toHaveBeenCalledTimes(1)
+    unmount()
+    expect(lenisInstances[0].destroy).toHaveBeenCalledTimes(1)
+  })
+})
+
+describe('CustomCursor', () => {
+  it('no renderiza nada sin (pointer: fine)', () => {
+    mockMatchMedia({ [FINE]: false })
+    const { container } = render(<CustomCursor />)
+    expect(container).toBeEmptyDOMElement()
+  })
+
+  it('renderiza un elemento aria-hidden con (pointer: fine) y limpia cursor:none', () => {
+    mockMatchMedia({ [FINE]: true })
+    const { container, unmount } = render(<CustomCursor />)
+    expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull()
+    expect(document.documentElement.style.cursor).toBe('none')
+    unmount()
+    expect(document.documentElement.style.cursor).toBe('')
+  })
+})
