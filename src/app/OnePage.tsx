@@ -1,10 +1,10 @@
-import { Hero } from './components/Hero';
+import { Hero } from './components/hero/Hero';
 import { AboutPage } from './pages/AboutPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
 import { ContactPage } from './pages/ContactPage';
-import { Navbar } from './components/Navbar';
+import { Navbar } from './components/nav/Navbar';
 import { Footer } from './components/Footer';
 import { Toaster } from 'sonner';
 import { useEffect, useRef } from 'react';
@@ -33,8 +33,8 @@ function OnePage() {
 
   return (
     <div className="min-h-screen bg-[#0F172A] text-[#F9FAFB] flex flex-col">
-      <Navbar onePageScroll />
-      <main className="flex-1 pt-16">
+      <Navbar />
+      <main className="flex-1">
         <section id="inicio">
           <Hero />
         </section>

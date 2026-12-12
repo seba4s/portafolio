@@ -1,0 +1,9 @@
+/* Segmento lima que recorre la línea del indicador de scroll (solo transform). */
+@keyframes hero-scroll-hint {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(200%);
+  }
+}

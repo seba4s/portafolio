@@ -1,9 +1,12 @@
+# Portafolio
 
-  # Personal Portfolio Design
-  
-  ## Running the code
+Portafolio personal de una sola página hecho con React, Vite y Tailwind CSS 4.
 
-  Run `npm i` to install the dependencies.
+## Comandos
 
-  Run `npm run dev` to start the development server.
-  
+```bash
+npm install      # instalar dependencias
+npm run dev      # servidor de desarrollo
+npm run build    # build de producción en dist/
+npm test         # tests con Vitest
+```
