@@ -94,7 +94,7 @@ describe('ExperienceSection', () => {
 
   it('no renderiza los grupos de tecnologías antiguos', () => {
     const { container } = renderEs(<ExperienceSection />)
-    for (const text of [es.experience.stackTitle, es.experience.stackIntro, es.experience.groupBackendData, es.experience.groupTools]) {
+    for (const text of ['Stack tecnológico', 'Backend y datos', 'Herramientas']) {
       expect(container.textContent).not.toContain(text)
     }
     expect(container.textContent).not.toMatch(/MongoDB|GitHub/)
