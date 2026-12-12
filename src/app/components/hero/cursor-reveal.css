@@ -1,0 +1,109 @@
+/* Cursor reveal: la segunda foto se ve a través de un círculo enmascarado.
+   --x/--y/--r están registradas para poder interpolarlas (transición y keyframes).
+   La raíz es un contenedor de tamaño: los hijos usan cqw/cqh, que sirven igual
+   para la posición de la máscara y para el translate del anillo. */
+@property --x {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --y {
+  syntax: '<length-percentage>';
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+.cursor-reveal {
+  container-type: size;
+  /* Sin registrar: se resuelve en cada hijo, contra el tamaño de este contenedor. */
+  --reveal-size: min(var(--reveal-radius), 28cqw);
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cursor-reveal__layer {
+  --r: 0px;
+  -webkit-mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 99%, transparent 100%);
+  mask-image: radial-gradient(circle var(--r) at var(--x) var(--y), #000 99%, transparent 100%);
+}
+
+/* Anillo fino que acompaña al borde del círculo. Solo transform/opacity. */
+.cursor-reveal__ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--reveal-size) * 2);
+  height: calc(var(--reveal-size) * 2);
+  border-radius: 9999px;
+  border: 1px solid var(--accent);
+  pointer-events: none;
+  opacity: 0;
+  scale: 0;
+  translate: calc(var(--x) - var(--reveal-size)) calc(var(--y) - var(--reveal-size));
+}
+
+/* Puntero fino: el radio crece al entrar y se cierra al salir. */
+.cursor-reveal[data-mode='pointer'] .cursor-reveal__layer {
+  transition: --r 300ms var(--reveal-ease);
+}
+
+.cursor-reveal[data-mode='pointer'] .cursor-reveal__ring {
+  transition:
+    scale 300ms var(--reveal-ease),
+    opacity 200ms var(--reveal-ease);
+}
+
+.cursor-reveal[data-mode='pointer'][data-active='true'] .cursor-reveal__layer {
+  --r: var(--reveal-size);
+}
+
+.cursor-reveal[data-mode='pointer'][data-active='true'] .cursor-reveal__ring {
+  opacity: 1;
+  scale: 1;
+}
+
+/* Táctil: el círculo recorre la foto solo, en un bucle lento; en pausa fuera de pantalla. */
+.cursor-reveal[data-mode='auto'] .cursor-reveal__layer,
+.cursor-reveal[data-mode='auto'] .cursor-reveal__ring {
+  animation: cursor-reveal-wander 16s ease-in-out infinite paused;
+}
+
+.cursor-reveal[data-mode='auto'][data-playing='true'] .cursor-reveal__layer,
+.cursor-reveal[data-mode='auto'][data-playing='true'] .cursor-reveal__ring {
+  animation-play-state: running;
+}
+
+.cursor-reveal[data-mode='auto'] .cursor-reveal__layer {
+  --r: var(--reveal-size);
+}
+
+.cursor-reveal[data-mode='auto'] .cursor-reveal__ring {
+  opacity: 0.9;
+  scale: 1;
+}
+
+@keyframes cursor-reveal-wander {
+  0%,
+  100% {
+    --x: 50cqw;
+    --y: 40cqh;
+  }
+  25% {
+    --x: 32cqw;
+    --y: 60cqh;
+  }
+  50% {
+    --x: 64cqw;
+    --y: 72cqh;
+  }
+  75% {
+    --x: 70cqw;
+    --y: 34cqh;
+  }
+}

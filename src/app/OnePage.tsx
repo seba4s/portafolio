@@ -1,4 +1,4 @@
-import { Hero } from './components/Hero';
+import { Hero } from './components/hero/Hero';
 import { AboutPage } from './pages/AboutPage';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { ExperiencePage } from './pages/ExperiencePage';
@@ -34,7 +34,7 @@ function OnePage() {
   return (
     <div className="min-h-screen bg-[#0F172A] text-[#F9FAFB] flex flex-col">
       <Navbar />
-      <main className="flex-1 pt-16">
+      <main className="flex-1">
         <section id="inicio">
           <Hero />
         </section>
