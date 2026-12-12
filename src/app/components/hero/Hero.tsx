@@ -15,6 +15,7 @@ import reveal600Avif from '../../../assets/optimized/fotodeperfil2-600.avif'
 import reveal1200Avif from '../../../assets/optimized/fotodeperfil2-1200.avif'
 import reveal600Webp from '../../../assets/optimized/fotodeperfil2-600.webp'
 import reveal1200Webp from '../../../assets/optimized/fotodeperfil2-1200.webp'
+import { PHOTO_SIZES } from './photo'
 
 const BASE_SOURCES = [
   { type: 'image/avif', srcSet: `${sebas600Avif} 600w, ${sebas1200Avif} 1200w` },
@@ -24,8 +25,6 @@ const REVEAL_SOURCES = [
   { type: 'image/avif', srcSet: `${reveal600Avif} 600w, ${reveal1200Avif} 1200w` },
   { type: 'image/webp', srcSet: `${reveal600Webp} 600w, ${reveal1200Webp} 1200w` },
 ]
-// La foto (5:4) se recorta a 4:5 con object-cover: se pinta ~1.56× más ancha que el marco.
-const PHOTO_SIZES = '(min-width: 1024px) 780px, 140vw'
 
 function NameLine({
   children,
