@@ -51,6 +51,12 @@ export function useProjectParam(): {
     if (new URLSearchParams(window.location.search).has(PARAM) && readSlug() === null) {
       window.history.replaceState(window.history.state, '', urlWith(null))
     }
+    // Tras recargar con el detalle abierto, la entrada conserva la marca de `open`, pero ya no hay
+    // una entrada anterior de esta página a la que volver: se quita para que `close` reemplace la URL.
+    if (readSlug() !== null && currentState()[MARK] === true) {
+      const { [MARK]: _mark, ...rest } = currentState()
+      window.history.replaceState(rest, '', window.location.href)
+    }
     const onPopState = () => {
       goingBack.current = false
       setSlug(readSlug())

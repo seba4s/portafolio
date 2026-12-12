@@ -1,6 +1,6 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockMatchMedia } from '../../../test/setup'
 import { LanguageProvider, useLanguage } from '../../context/language-context'
 import { translations } from '../../i18n/translations'
@@ -87,6 +87,30 @@ describe('ProjectsSection', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     expect(window.location.search).toBe('')
     expect(window.location.pathname).toBe('/')
+  })
+
+  it('tras recargar con el detalle abierto, cerrar reemplaza la URL en vez de retroceder', async () => {
+    // Una recarga conserva history.state: la entrada sigue marcada como creada por `open`.
+    window.history.replaceState({ __projectDetail: true, keep: 1 }, '', '/?proyecto=clinican')
+    const back = vi.spyOn(window.history, 'back')
+    try {
+      const user = userEvent.setup()
+      render(
+        <LanguageProvider>
+          <ProjectsSection />
+        </LanguageProvider>,
+      )
+      expect(screen.getByRole('dialog', { name: 'CLINICAN' })).toBeInTheDocument()
+      // Al montar se quita la marca (y se conserva el resto del estado).
+      expect(window.history.state).toEqual({ keep: 1 })
+      await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: translations.es.projects.close }))
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+      expect(back).not.toHaveBeenCalled()
+      expect(window.location.search).toBe('')
+      expect(window.location.pathname).toBe('/')
+    } finally {
+      back.mockRestore()
+    }
   })
 
   it.each(['/?proyecto=foo', '/?proyecto='])('al montar con %s no hay diálogo y se limpia la URL', (url) => {
