@@ -3,6 +3,11 @@ import { useLanguage } from '../context/language-context';
 export const translations = {
   es: {
     nav: {
+      menu: 'Menú',
+      skills: 'Skills',
+      language: 'Idioma',
+      theme: 'Tema',
+      close: 'Cerrar',
       home: 'Inicio',
       about: 'Sobre mí',
       projects: 'Proyectos',
@@ -24,11 +29,19 @@ export const translations = {
       switchToDark: 'Cambiar a modo oscuro',
     },
     hero: {
+      tagline: 'Interfaces cuidadas, código probado y detalles que se notan.',
+      ctaProjects: 'Ver proyectos',
+      ctaCv: 'Descargar CV',
+      scrollHint: 'Desliza para explorar',
       intro: 'Hola, soy',
       role: 'Estudiante de Ingeniería de Software | Desarrollador Full Stack',
       quote: 'Dedicado a dominar el ecosistema digital a través del aprendizaje práctico.',
       projectsCta: 'Ver proyectos',
       contactCta: 'Contactar',
+    },
+    skills: {
+      title: 'Skills',
+      hint: '(pulsa una tecla)',
     },
     sections: {
       aboutTitle: 'Acerca de',
@@ -46,6 +59,13 @@ export const translations = {
       contactSubtitle: '¿Tienes un proyecto en mente? Conversemos sobre cómo puedo ayudarte.',
     },
     about: {
+      title: 'Sobre mí',
+      body: 'Estudio Ingeniería de Software y desarrollo aplicaciones web de punta a punta. Me importan el código limpio, las pruebas y el trabajo en equipo. Busco un equipo donde seguir aprendiendo y aportar.',
+      stats: {
+        projects: 'Proyectos',
+        tests: 'Tests en CLINICAN',
+        skills: 'Skills',
+      },
       card1Title: 'Colaboración efectiva',
       card1Text:
         'Orientado a la colaboración efectiva y al fortalecimiento de la dinámica de equipo, con enfoque en la comunicación clara y el trabajo conjunto para alcanzar objetivos comunes.',
@@ -66,6 +86,15 @@ export const translations = {
         'La disciplina, la curiosidad técnica y el compromiso con la excelencia son los pilares que guían mi desarrollo profesional en el ecosistema tecnológico.',
     },
     projects: {
+      title: 'Proyectos',
+      subtitle: 'Una selección de lo que he construido.',
+      role: 'Rol',
+      stack: 'Stack',
+      repo: 'Código',
+      demo: 'Demo',
+      noLinks: 'Sin enlaces públicos',
+      viewDetail: 'Ver detalle',
+      close: 'Cerrar',
       oneGameDescription:
         'Es una réplica completa y fiel del clásico juego de cartas UNO, desarrollada con Next.js 15, TypeScript y Tailwind CSS. Incluye soporte para 2-4 jugadores (con IA para bots), todas las cartas especiales (+2, +4, Saltar, Invertir y Comodín), animaciones 3D suaves y un diseño visual espectacular con efecto glassmorphism y fondo galáctico.',
       featured: 'Destacado',
@@ -106,6 +135,13 @@ export const translations = {
         'Colaborar con Sebastian en diversos proyectos universitarios ha sido una experiencia muy valiosa. Su profesionalismo, conocimiento técnico y habilidad para trabajar bajo presión lo destacan. Siempre está dispuesto a compartir su conocimiento y apoyar al equipo. Su enfoque metódico y atención al detalle garantizan resultados de alta calidad en cada proyecto.',
     },
     contact: {
+      title: '¿Hablamos?',
+      subtitle: 'Escríbeme y conversamos sobre tu proyecto o tu equipo.',
+      copyEmail: 'Copiar email',
+      copied: '¡Copiado!',
+      copyFailed: 'No se pudo copiar',
+      writeEmail: 'Escribir email',
+      downloadCv: 'Descargar CV',
       name: 'Nombre',
       namePlaceholder: 'Tu nombre',
       email: 'Email',
@@ -127,6 +163,11 @@ export const translations = {
   },
   en: {
     nav: {
+      menu: 'Menu',
+      skills: 'Skills',
+      language: 'Language',
+      theme: 'Theme',
+      close: 'Close',
       home: 'Home',
       about: 'About',
       projects: 'Projects',
@@ -148,11 +189,19 @@ export const translations = {
       switchToDark: 'Switch to dark mode',
     },
     hero: {
+      tagline: 'Polished interfaces, tested code and details you can feel.',
+      ctaProjects: 'View projects',
+      ctaCv: 'Download CV',
+      scrollHint: 'Scroll to explore',
       intro: 'Hi, I am',
       role: 'Software Engineering Student | Full Stack Developer',
       quote: 'Committed to mastering the digital ecosystem through practical learning.',
       projectsCta: 'View projects',
       contactCta: 'Contact',
+    },
+    skills: {
+      title: 'Skills',
+      hint: '(press a key)',
     },
     sections: {
       aboutTitle: 'About',
@@ -170,6 +219,13 @@ export const translations = {
       contactSubtitle: 'Do you have a project in mind? Let us talk about how I can help you',
     },
     about: {
+      title: 'About me',
+      body: 'I study Software Engineering and build web applications end to end. I care about clean code, testing and teamwork. I am looking for a team where I can keep learning and contribute.',
+      stats: {
+        projects: 'Projects',
+        tests: 'Tests in CLINICAN',
+        skills: 'Skills',
+      },
       card1Title: 'Effective collaboration',
       card1Text:
         'Focused on effective collaboration and stronger team dynamics, with clear communication and joint work to achieve shared goals.',
@@ -190,6 +246,15 @@ export const translations = {
         'Discipline, technical curiosity, and commitment to excellence are the pillars that guide my professional growth in the technology ecosystem.',
     },
     projects: {
+      title: 'Projects',
+      subtitle: 'A selection of what I have built.',
+      role: 'Role',
+      stack: 'Stack',
+      repo: 'Code',
+      demo: 'Demo',
+      noLinks: 'No public links',
+      viewDetail: 'View details',
+      close: 'Close',
       oneGameDescription:
         'A complete and faithful recreation of the classic UNO card game, built with Next.js 15, TypeScript, and Tailwind CSS. It includes support for 2-4 players (with bot AI), all special cards (+2, +4, Skip, Reverse, and Wild), smooth 3D animations, and a striking visual design with a glassmorphism effect and galactic background.',
       featured: 'Featured',
@@ -230,6 +295,13 @@ export const translations = {
         'Working with Sebastian on university projects has been highly valuable. His professionalism, technical knowledge, and ability to work under pressure stand out. He is always willing to share knowledge and support the team. His methodical approach and attention to detail ensure high-quality results in every project.',
     },
     contact: {
+      title: 'Shall we talk?',
+      subtitle: 'Write to me and let us talk about your project or your team.',
+      copyEmail: 'Copy email',
+      copied: 'Copied!',
+      copyFailed: 'Could not copy',
+      writeEmail: 'Write an email',
+      downloadCv: 'Download CV',
       name: 'Name',
       namePlaceholder: 'Your name',
       email: 'Email',
@@ -251,6 +323,11 @@ export const translations = {
   },
   pt: {
     nav: {
+      menu: 'Menu',
+      skills: 'Skills',
+      language: 'Idioma',
+      theme: 'Tema',
+      close: 'Fechar',
       home: 'Inicio',
       about: 'Sobre mim',
       projects: 'Projetos',
@@ -272,11 +349,19 @@ export const translations = {
       switchToDark: 'Mudar para modo escuro',
     },
     hero: {
+      tagline: 'Interfaces cuidadas, código testado e detalhes que se notam.',
+      ctaProjects: 'Ver projetos',
+      ctaCv: 'Baixar CV',
+      scrollHint: 'Role para explorar',
       intro: 'Ola, eu sou',
       role: 'Estudante de Engenharia de Software | Desenvolvedor Full Stack',
       quote: 'Dedicado a dominar o ecossistema digital por meio do aprendizado pratico.',
       projectsCta: 'Ver projetos',
       contactCta: 'Entrar em contato',
+    },
+    skills: {
+      title: 'Skills',
+      hint: '(pressione uma tecla)',
     },
     sections: {
       aboutTitle: 'Sobre',
@@ -294,6 +379,13 @@ export const translations = {
       contactSubtitle: 'Voce tem um projeto em mente? Vamos conversar sobre como posso ajudar',
     },
     about: {
+      title: 'Sobre mim',
+      body: 'Estudo Engenharia de Software e desenvolvo aplicações web de ponta a ponta. Me importo com código limpo, testes e trabalho em equipe. Busco uma equipe onde continuar aprendendo e contribuir.',
+      stats: {
+        projects: 'Projetos',
+        tests: 'Testes no CLINICAN',
+        skills: 'Skills',
+      },
       card1Title: 'Colaboracao eficaz',
       card1Text:
         'Orientado para colaboracao eficaz e fortalecimento da dinamica de equipe, com foco em comunicacao clara e trabalho conjunto para atingir objetivos comuns.',
@@ -314,6 +406,15 @@ export const translations = {
         'Disciplina, curiosidade tecnica e compromisso com a excelencia sao os pilares que orientam meu desenvolvimento profissional no ecossistema tecnologico.',
     },
     projects: {
+      title: 'Projetos',
+      subtitle: 'Uma seleção do que já construí.',
+      role: 'Papel',
+      stack: 'Stack',
+      repo: 'Código',
+      demo: 'Demo',
+      noLinks: 'Sem links públicos',
+      viewDetail: 'Ver detalhes',
+      close: 'Fechar',
       oneGameDescription:
         'Uma replica completa e fiel do classico jogo de cartas UNO, desenvolvida com Next.js 15, TypeScript e Tailwind CSS. Inclui suporte para 2-4 jogadores (com IA para bots), todas as cartas especiais (+2, +4, Pular, Inverter e Coringa), animacoes 3D suaves e um design visual marcante com efeito glassmorphism e fundo galactico.',
       featured: 'Destaque',
@@ -354,6 +455,13 @@ export const translations = {
         'Colaborar com Sebastian em diversos projetos universitarios foi uma experiencia muito valiosa. Seu profissionalismo, conhecimento tecnico e habilidade para trabalhar sob pressao se destacam. Ele esta sempre disposto a compartilhar conhecimento e apoiar a equipe. Sua abordagem metodica e atencao aos detalhes garantem resultados de alta qualidade em cada projeto.',
     },
     contact: {
+      title: 'Vamos conversar?',
+      subtitle: 'Escreva-me e conversamos sobre seu projeto ou sua equipe.',
+      copyEmail: 'Copiar email',
+      copied: 'Copiado!',
+      copyFailed: 'Não foi possível copiar',
+      writeEmail: 'Escrever email',
+      downloadCv: 'Baixar CV',
       name: 'Nome',
       namePlaceholder: 'Seu nome',
       email: 'Email',
@@ -375,6 +483,11 @@ export const translations = {
   },
   fr: {
     nav: {
+      menu: 'Menu',
+      skills: 'Compétences',
+      language: 'Langue',
+      theme: 'Thème',
+      close: 'Fermer',
       home: 'Accueil',
       about: 'A propos',
       projects: 'Projets',
@@ -396,11 +509,19 @@ export const translations = {
       switchToDark: 'Passer au mode sombre',
     },
     hero: {
+      tagline: 'Des interfaces soignées, du code testé et des détails qui se remarquent.',
+      ctaProjects: 'Voir les projets',
+      ctaCv: 'Télécharger le CV',
+      scrollHint: 'Faites défiler pour explorer',
       intro: 'Bonjour, je suis',
       role: 'Etudiant en ingenierie logicielle | Developpeur Full Stack',
       quote: 'Dedie a maitriser l ecosysteme numerique grace a l apprentissage pratique.',
       projectsCta: 'Voir les projets',
       contactCta: 'Contacter',
+    },
+    skills: {
+      title: 'Compétences',
+      hint: '(appuyez sur une touche)',
     },
     sections: {
       aboutTitle: 'A propos de',
@@ -418,6 +539,13 @@ export const translations = {
       contactSubtitle: 'Vous avez un projet en tete? Parlons de la facon dont je peux vous aider',
     },
     about: {
+      title: 'À propos',
+      body: 'J\'étudie le génie logiciel et je développe des applications web de bout en bout. Le code propre, les tests et le travail d\'équipe comptent pour moi. Je cherche une équipe où continuer à apprendre et contribuer.',
+      stats: {
+        projects: 'Projets',
+        tests: 'Tests dans CLINICAN',
+        skills: 'Compétences',
+      },
       card1Title: 'Collaboration efficace',
       card1Text:
         'Oriente vers une collaboration efficace et le renforcement de la dynamique d equipe, avec une communication claire et un travail collectif pour atteindre des objectifs communs.',
@@ -438,6 +566,15 @@ export const translations = {
         'La discipline, la curiosite technique et l engagement vers l excellence sont les piliers qui guident mon developpement professionnel dans l ecosysteme technologique.',
     },
     projects: {
+      title: 'Projets',
+      subtitle: 'Une sélection de ce que j\'ai construit.',
+      role: 'Rôle',
+      stack: 'Stack',
+      repo: 'Code',
+      demo: 'Demo',
+      noLinks: 'Aucun lien public',
+      viewDetail: 'Voir le détail',
+      close: 'Fermer',
       oneGameDescription:
         'Une recreation complete et fidele du jeu de cartes UNO classique, developpee avec Next.js 15, TypeScript et Tailwind CSS. Elle inclut un support pour 2-4 joueurs (avec IA pour les bots), toutes les cartes speciales (+2, +4, Passer, Inverser et Joker), des animations 3D fluides et un design visuel marquant avec effet glassmorphism et fond galactique.',
       featured: 'En vedette',
@@ -478,6 +615,13 @@ export const translations = {
         'Collaborer avec Sebastian sur differents projets universitaires a ete tres enrichissant. Son professionnalisme, ses connaissances techniques et sa capacite a travailler sous pression se distinguent. Il est toujours pret a partager ses connaissances et soutenir l equipe. Son approche methodique et son attention au detail garantissent des resultats de haute qualite dans chaque projet.',
     },
     contact: {
+      title: 'On en parle ?',
+      subtitle: 'Écrivez-moi et parlons de votre projet ou de votre équipe.',
+      copyEmail: 'Copier l\'email',
+      copied: 'Copié !',
+      copyFailed: 'Copie impossible',
+      writeEmail: 'Écrire un email',
+      downloadCv: 'Télécharger le CV',
       name: 'Nom',
       namePlaceholder: 'Votre nom',
       email: 'Email',
