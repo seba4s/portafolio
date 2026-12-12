@@ -72,6 +72,30 @@ describe('Navbar + MenuOverlay', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
   })
 
+  it('al elegir una sección el foco pasa a esa sección (no vuelve a «Menú»)', async () => {
+    const section = document.createElement('section')
+    section.id = 'proyectos'
+    section.tabIndex = -1
+    document.body.appendChild(section)
+    try {
+      const user = setup()
+      await user.click(screen.getByRole('button', { name: /Menú/ }))
+      await user.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Proyectos' }))
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+      expect(section).toHaveFocus()
+    } finally {
+      section.remove()
+    }
+  })
+
+  it('si la sección no existe, el foco vuelve a «Menú»', async () => {
+    const user = setup()
+    const menu = screen.getByRole('button', { name: /Menú/ })
+    await user.click(menu)
+    await user.click(within(screen.getByRole('dialog')).getByRole('link', { name: 'Proyectos' }))
+    expect(menu).toHaveFocus()
+  })
+
   it('cambiar idioma actualiza el botón Menú', async () => {
     const user = setup()
     await user.click(screen.getByRole('button', { name: /Menú/ }))

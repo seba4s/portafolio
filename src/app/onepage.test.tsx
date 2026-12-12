@@ -55,6 +55,11 @@ describe('OnePage', () => {
     expect(ids).toEqual([...SECTION_IDS])
   })
 
+  it('cada sección puede recibir el foco por programa (tabIndex -1) para la navegación del menú', () => {
+    const { container } = renderPage()
+    container.querySelectorAll('main > section').forEach((s) => expect(s).toHaveAttribute('tabindex', '-1'))
+  })
+
   it('en una carga normal vuelve arriba y limpia el hash', () => {
     window.history.replaceState(null, '', '/#skills')
     renderPage()

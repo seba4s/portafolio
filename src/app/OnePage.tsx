@@ -48,7 +48,7 @@ function OnePage() {
           const Content = SECTION_CONTENT[id]
           // El Hero es lo primero que se ve: sin entrada diferida.
           return id === 'inicio' ? (
-            <section key={id} id={id}>
+            <section key={id} id={id} tabIndex={-1}>
               <Content />
             </section>
           ) : (
@@ -77,6 +77,8 @@ function OnePage() {
 }
 
 /**
+ * Las secciones llevan tabIndex=-1 para que el menú pueda moverles el foco al navegar.
+ *
  * Entrada de sección al entrar en el viewport: opacidad + translateY(24px);
  * con movimiento reducido, solo opacidad.
  */
@@ -86,7 +88,7 @@ export function SectionFadeIn({ id, children }: { id: string; children: ReactNod
   const reduced = usePrefersReducedMotion()
   const offset = reduced ? 0 : 24
   return (
-    <section id={id} ref={ref} className="w-full">
+    <section id={id} ref={ref} tabIndex={-1} className="w-full">
       <motion.div
         data-section-fade
         initial={{ opacity: 0, y: offset }}

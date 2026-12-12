@@ -6,14 +6,18 @@ const FOCUSABLE = 'a[href], button:not([disabled])'
 /**
  * Comportamiento común de los diálogos modales: mientras `open` es true detiene Lenis
  * (o bloquea el overflow del body), mueve el foco al primer elemento enfocable del
- * contenedor (o al contenedor, que debe tener tabIndex=-1) y lo devuelve al cerrar.
+ * contenedor (o al contenedor, que debe tener tabIndex=-1) y lo devuelve al cerrar: al elemento
+ * que tenía el foco o, si `returnFocus.current` está fijado al cerrar, a ese elemento.
  * Devuelve el `onKeyDown` del contenedor, que cierra con Escape y atrapa Tab / Shift+Tab.
  */
 export function useModal(
   open: boolean,
   ref: RefObject<HTMLElement | null>,
   onClose: () => void,
-  { initialFocus = 'first' }: { initialFocus?: 'first' | 'container' } = {},
+  {
+    initialFocus = 'first',
+    returnFocus,
+  }: { initialFocus?: 'first' | 'container'; returnFocus?: RefObject<HTMLElement | null> } = {},
 ): (e: KeyboardEvent<HTMLElement>) => void {
   const { lenis } = useSmoothScroll()
 
@@ -34,8 +38,12 @@ export function useModal(
     const container = ref.current
     const target = initialFocus === 'container' ? container : container?.querySelector<HTMLElement>(FOCUSABLE)
     target?.focus({ preventScroll: true })
-    return () => previous?.focus({ preventScroll: true })
-  }, [open, ref, initialFocus])
+    return () => {
+      const next = returnFocus?.current ?? previous
+      if (returnFocus) returnFocus.current = null
+      next?.focus({ preventScroll: true })
+    }
+  }, [open, ref, initialFocus, returnFocus])
 
   return useCallback(
     (e: KeyboardEvent<HTMLElement>) => {

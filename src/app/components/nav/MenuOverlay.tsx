@@ -23,6 +23,8 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
   const reduced = usePrefersReducedMotion()
   const active = useActiveSection(SECTION_IDS)
   const dialogRef = useRef<HTMLDivElement>(null)
+  // Sección elegida: al cerrar recibe el foco en vez del botón «Menú».
+  const sectionRef = useRef<HTMLElement | null>(null)
 
   const labels: Record<(typeof SECTION_IDS)[number], string> = {
     inicio: t.nav.home,
@@ -34,7 +36,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
     contacto: t.nav.contact,
   }
 
-  const onKeyDown = useModal(open, dialogRef, onClose)
+  const onKeyDown = useModal(open, dialogRef, onClose, { returnFocus: sectionRef })
 
   // Marca en body mientras está abierto (el teclado de skills ignora atajos con el menú abierto).
   useEffect(() => {
@@ -50,6 +52,8 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
   const go = (id: string) => {
     // Lenis ignora scrollTo mientras está detenido: reanudar antes de desplazar.
     lenis?.start()
+    // El foco va a la sección (tabIndex=-1) al cerrar, con preventScroll: el desplazamiento ya empezó.
+    sectionRef.current = document.getElementById(id)
     onClose()
     scrollToSection(id)
   }
