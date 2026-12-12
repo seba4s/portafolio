@@ -4,9 +4,9 @@ import { ProjectsSection } from './components/projects/ProjectsSection';
 import { SkillsKeyboard } from './components/skills/SkillsKeyboard';
 import { ExperienceSection } from './components/experience/ExperienceSection';
 import { TestimonialsSection } from './components/testimonials/TestimonialsSection';
-import { ContactPage } from './pages/ContactPage';
+import { ContactSection } from './components/contact/ContactSection';
 import { Navbar } from './components/nav/Navbar';
-import { Footer } from './components/Footer';
+import { Footer } from './components/contact/Footer';
 import { Toaster } from 'sonner';
 import { useEffect, useRef } from 'react';
 import { motion, useInView } from 'motion/react';
@@ -56,7 +56,7 @@ function OnePage() {
           <TestimonialsSection />
         </SectionFadeIn>
         <SectionFadeIn id="contacto">
-          <ContactPage />
+          <ContactSection />
         </SectionFadeIn>
       </main>
       <Footer />
