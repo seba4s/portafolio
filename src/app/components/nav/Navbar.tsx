@@ -11,6 +11,8 @@ export function Navbar() {
   const reduced = usePrefersReducedMotion()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
+  // Con el foco dentro (teclado), el header se muestra aunque se haya ocultado al hacer scroll.
+  const [focusWithin, setFocusWithin] = useState(false)
   const last = useRef(0)
   const { scrollY } = useScroll()
 
@@ -19,14 +21,21 @@ export function Navbar() {
     last.current = y
   })
 
+  const concealed = hidden && !reduced && !open && !focusWithin
+
   const pill =
     'inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-mono text-sm transition-transform duration-200 hover:scale-[1.03]'
 
   return (
     <>
       <motion.header
-        animate={{ y: hidden && !reduced && !open ? '-120%' : '0%' }}
+        animate={{ y: concealed ? '-120%' : '0%' }}
         transition={{ duration: DURATION.micro, ease: EASE }}
+        data-concealed={concealed || undefined}
+        onFocus={() => setFocusWithin(true)}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusWithin(false)
+        }}
         className="fixed inset-x-0 top-0 z-50 flex items-center justify-between px-6 py-4 md:px-10"
       >
         <a

@@ -1,11 +1,18 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import { useFinePointer } from './useFinePointer'
+import { DURATION, EASE } from './constants'
 import './cursor.css'
 
 const HOVER_SELECTOR = 'a, button, [data-cursor]'
-const SIZE = 16
+const DOT = 12
+/** Diámetro del anillo en hover: rodea el objetivo sin taparlo (relleno transparente). */
+const RING = 44
 
+/**
+ * Cursor propio (solo con `(pointer: fine)`): punto lima que, sobre un objetivo interactivo,
+ * se convierte en un anillo de borde lima con relleno transparente para no ocultar lo que hay debajo.
+ */
 export function CustomCursor() {
   const fine = useFinePointer()
   const [hovering, setHovering] = useState(false)
@@ -19,8 +26,8 @@ export function CustomCursor() {
     const root = document.documentElement
     root.classList.add('has-custom-cursor')
     const onMove = (e: PointerEvent) => {
-      x.set(e.clientX - SIZE / 2)
-      y.set(e.clientY - SIZE / 2)
+      x.set(e.clientX)
+      y.set(e.clientY)
       setHovering(e.target instanceof Element && e.target.closest(HOVER_SELECTOR) !== null)
     }
     window.addEventListener('pointermove', onMove)
@@ -32,13 +39,31 @@ export function CustomCursor() {
 
   if (!fine) return null
 
+  const transition = { duration: DURATION.micro, ease: EASE }
+
   return (
     <motion.div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[9999] rounded-full bg-accent"
-      style={{ x: sx, y: sy, width: SIZE, height: SIZE }}
-      animate={{ scale: hovering ? 3 : 1 }}
-      transition={{ duration: 0.2 }}
-    />
+      data-cursor-state={hovering ? 'ring' : 'dot'}
+      className="pointer-events-none fixed left-0 top-0 z-[9999]"
+      style={{ x: sx, y: sy }}
+    >
+      {/* Borde oscuro fino: el punto lima sigue visible sobre el fondo claro. */}
+      <motion.span
+        data-cursor-dot
+        className="absolute rounded-full border border-on-accent/40 bg-accent"
+        style={{ width: DOT, height: DOT, left: -DOT / 2, top: -DOT / 2 }}
+        animate={{ scale: hovering ? 0 : 1, opacity: hovering ? 0 : 1 }}
+        transition={transition}
+      />
+      <motion.span
+        data-cursor-ring
+        className="absolute rounded-full border-[1.5px] border-accent-text bg-transparent"
+        style={{ width: RING, height: RING, left: -RING / 2, top: -RING / 2 }}
+        initial={false}
+        animate={{ scale: hovering ? 1 : DOT / RING, opacity: hovering ? 1 : 0 }}
+        transition={transition}
+      />
+    </motion.div>
   )
 }

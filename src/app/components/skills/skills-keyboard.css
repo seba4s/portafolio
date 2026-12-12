@@ -120,6 +120,15 @@
   transform-style: preserve-3d;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  /* Bajo xl la ficha de lectura queda fija (sticky top-20 + min-h ~9.5rem): al enfocar una tecla
+     con el teclado, el navegador la deja por debajo de la ficha en vez de esconderla detrás. */
+  scroll-margin-top: 16rem;
+}
+
+@media (min-width: 1280px) {
+  .kb-key {
+    scroll-margin-top: 6rem;
+  }
 }
 
 .kb-key::before,

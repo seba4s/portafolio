@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -110,5 +110,29 @@ describe('Navbar + MenuOverlay', () => {
     expect(screen.getByRole('button', { name: /Tema: (Oscuro|Claro)/ })).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Inglés' }))
     expect(screen.getByRole('button', { name: /Theme: (Dark|Light)/ })).toBeInTheDocument()
+  })
+
+  it('se oculta al bajar y reaparece cuando el foco entra en el header', async () => {
+    // jsdom no implementa document.scrollingElement, del que motion/useScroll lee el scroll de la página.
+    Object.defineProperty(document, 'scrollingElement', { value: document.documentElement, configurable: true })
+    setup()
+    const header = screen.getByRole('banner')
+    const scrollTo = (y: number) =>
+      act(() => {
+        // motion lee la posición de scroll de documentElement.scrollTop
+        Object.defineProperty(document.documentElement, 'scrollTop', { value: y, configurable: true })
+        fireEvent.scroll(window)
+      })
+    try {
+      scrollTo(400)
+      await waitFor(() => expect(header).toHaveAttribute('data-concealed', 'true'))
+      act(() => screen.getByRole('link', { name: 'Inicio' }).focus())
+      expect(header).not.toHaveAttribute('data-concealed')
+      act(() => (document.activeElement as HTMLElement).blur())
+      expect(header).toHaveAttribute('data-concealed', 'true')
+    } finally {
+      delete (document.documentElement as { scrollTop?: number }).scrollTop
+      delete (document as { scrollingElement?: Element }).scrollingElement
+    }
   })
 })
