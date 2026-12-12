@@ -1,6 +1,6 @@
 import { Hero } from './components/hero/Hero';
 import { AboutPage } from './pages/AboutPage';
-import { ProjectsPage } from './pages/ProjectsPage';
+import { ProjectsSection } from './components/projects/ProjectsSection';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
 import { ContactPage } from './pages/ContactPage';
@@ -22,12 +22,13 @@ const scrollToSection = (id: string) => {
 function OnePage() {
   const { theme } = useTheme();
 
-  // Siempre ir al inicio al cargar/recargar la página y limpiar el hash de la URL
+  // Siempre ir al inicio al cargar/recargar la página y limpiar el hash de la URL.
+  // Se conservan la query (?proyecto=<slug>, vista de detalle compartible) y history.state.
   useEffect(() => {
     history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
     if (window.location.hash) {
-      history.replaceState(null, '', window.location.pathname);
+      history.replaceState(history.state, '', window.location.pathname + window.location.search);
     }
   }, []);
 
@@ -42,7 +43,7 @@ function OnePage() {
           <AboutPage />
         </SectionFadeIn>
         <SectionFadeIn id="proyectos">
-          <ProjectsPage />
+          <ProjectsSection />
         </SectionFadeIn>
         <SectionFadeIn id="experiencia">
           <ExperiencePage />

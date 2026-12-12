@@ -6,9 +6,9 @@ import { useLanguage, type Language } from '../../context/language-context'
 import { useTheme } from '../../context/theme-context'
 import { useTranslations } from '../../i18n/translations'
 import { DURATION, EASE, scrollToSection, usePrefersReducedMotion, useSmoothScroll } from '../../motion'
+import { useModal } from '../../hooks/useModal'
 
 const LANGUAGES: readonly Language[] = ['es', 'en', 'pt', 'fr']
-const FOCUSABLE = 'a[href], button:not([disabled])'
 
 interface MenuOverlayProps {
   open: boolean
@@ -34,50 +34,18 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
     contacto: t.nav.contact,
   }
 
-  // Bloqueo de scroll + marca en body mientras está abierto.
+  const onKeyDown = useModal(open, dialogRef, onClose)
+
+  // Marca en body mientras está abierto (el teclado de skills ignora atajos con el menú abierto).
   useEffect(() => {
     if (!open) return
     document.body.dataset.menuOpen = 'true'
-    const prevOverflow = document.body.style.overflow
-    if (lenis) lenis.stop()
-    else document.body.style.overflow = 'hidden'
     return () => {
       delete document.body.dataset.menuOpen
-      if (lenis) lenis.start()
-      else document.body.style.overflow = prevOverflow
     }
-  }, [open, lenis])
-
-  // Foco inicial y restauración al cerrar.
-  useEffect(() => {
-    if (!open) return
-    const previous = document.activeElement as HTMLElement | null
-    dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
-    return () => previous?.focus()
   }, [open])
 
   if (!open) return null
-
-  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation()
-      onClose()
-      return
-    }
-    if (e.key !== 'Tab') return
-    const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])
-    if (items.length === 0) return
-    const first = items[0]
-    const last = items[items.length - 1]
-    const current = document.activeElement
-    if (e.shiftKey && (current === first || !dialogRef.current?.contains(current))) {
-      e.preventDefault()
-      last.focus()
-    } else if (!e.shiftKey && (current === last || !dialogRef.current?.contains(current))) {
-      e.preventDefault()
-      first.focus()
-    }
-  }
 
   const go = (id: string) => {
     // Lenis ignora scrollTo mientras está detenido: reanudar antes de desplazar.

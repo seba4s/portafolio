@@ -94,6 +94,8 @@ export const translations = {
       demo: 'Demo',
       noLinks: 'Sin enlaces públicos',
       viewDetail: 'Ver detalle',
+      highlights: 'Lo destacado',
+      architecture: 'Arquitectura',
       close: 'Cerrar',
       oneGameDescription:
         'Es una réplica completa y fiel del clásico juego de cartas UNO, desarrollada con Next.js 15, TypeScript y Tailwind CSS. Incluye soporte para 2-4 jugadores (con IA para bots), todas las cartas especiales (+2, +4, Saltar, Invertir y Comodín), animaciones 3D suaves y un diseño visual espectacular con efecto glassmorphism y fondo galáctico.',
@@ -369,6 +371,8 @@ export const translations = {
       demo: 'Demo',
       noLinks: 'No public links',
       viewDetail: 'View details',
+      highlights: 'Highlights',
+      architecture: 'Architecture',
       close: 'Close',
       oneGameDescription:
         'A complete and faithful recreation of the classic UNO card game, built with Next.js 15, TypeScript, and Tailwind CSS. It includes support for 2-4 players (with bot AI), all special cards (+2, +4, Skip, Reverse, and Wild), smooth 3D animations, and a striking visual design with a glassmorphism effect and galactic background.',
@@ -644,6 +648,8 @@ export const translations = {
       demo: 'Demo',
       noLinks: 'Sem links públicos',
       viewDetail: 'Ver detalhes',
+      highlights: 'Destaques',
+      architecture: 'Arquitetura',
       close: 'Fechar',
       oneGameDescription:
         'Uma replica completa e fiel do classico jogo de cartas UNO, desenvolvida com Next.js 15, TypeScript e Tailwind CSS. Inclui suporte para 2-4 jogadores (com IA para bots), todas as cartas especiais (+2, +4, Pular, Inverter e Coringa), animacoes 3D suaves e um design visual marcante com efeito glassmorphism e fundo galactico.',
@@ -919,6 +925,8 @@ export const translations = {
       demo: 'Demo',
       noLinks: 'Aucun lien public',
       viewDetail: 'Voir le détail',
+      highlights: 'Points forts',
+      architecture: 'Architecture',
       close: 'Fermer',
       oneGameDescription:
         'Une recreation complete et fidele du jeu de cartes UNO classique, developpee avec Next.js 15, TypeScript et Tailwind CSS. Elle inclut un support pour 2-4 joueurs (avec IA pour les bots), toutes les cartes speciales (+2, +4, Passer, Inverser et Joker), des animations 3D fluides et un design visuel marquant avec effet glassmorphism et fond galactique.',
