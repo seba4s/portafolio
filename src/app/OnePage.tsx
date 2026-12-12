@@ -4,7 +4,7 @@ import { ProjectsPage } from './pages/ProjectsPage';
 import { ExperiencePage } from './pages/ExperiencePage';
 import { TestimonialsPage } from './pages/TestimonialsPage';
 import { ContactPage } from './pages/ContactPage';
-import { Navbar } from './components/Navbar';
+import { Navbar } from './components/nav/Navbar';
 import { Footer } from './components/Footer';
 import { Toaster } from 'sonner';
 import { useEffect, useRef } from 'react';
@@ -33,7 +33,7 @@ function OnePage() {
 
   return (
     <div className="min-h-screen bg-[#0F172A] text-[#F9FAFB] flex flex-col">
-      <Navbar onePageScroll />
+      <Navbar />
       <main className="flex-1 pt-16">
         <section id="inicio">
           <Hero />
