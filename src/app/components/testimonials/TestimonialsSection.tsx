@@ -34,11 +34,12 @@ export function TestimonialsSection() {
   return (
     <div className="overflow-x-clip bg-bg px-6 py-24 text-fg md:px-10 md:py-32">
       <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-12 md:gap-16">
-        <header className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        {/* Título largo: en fila solo desde lg; a 768 px el subtítulo quedaba en una columna de 4 líneas. */}
+        <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionTitle count={PEOPLE.length} size={LONG_TITLE_SIZE}>
             {t.testimonials.title}
           </SectionTitle>
-          <p className="max-w-sm text-pretty text-lg leading-snug text-fg-muted md:pb-3 md:text-right">
+          <p className="max-w-sm text-pretty text-lg leading-snug text-fg-muted lg:pb-3 lg:text-right">
             {t.testimonials.subtitle}
           </p>
         </header>
