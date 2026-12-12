@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValue, useSpring } from 'motion/react'
 import { useFinePointer } from './useFinePointer'
+import './cursor.css'
 
 const HOVER_SELECTOR = 'a, button, [data-cursor]'
 const SIZE = 16
@@ -16,7 +17,7 @@ export function CustomCursor() {
   useEffect(() => {
     if (!fine) return
     const root = document.documentElement
-    root.style.cursor = 'none'
+    root.classList.add('has-custom-cursor')
     const onMove = (e: PointerEvent) => {
       x.set(e.clientX - SIZE / 2)
       y.set(e.clientY - SIZE / 2)
@@ -25,7 +26,7 @@ export function CustomCursor() {
     window.addEventListener('pointermove', onMove)
     return () => {
       window.removeEventListener('pointermove', onMove)
-      root.style.cursor = ''
+      root.classList.remove('has-custom-cursor')
     }
   }, [fine, x, y])
 

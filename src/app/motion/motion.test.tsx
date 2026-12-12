@@ -58,12 +58,12 @@ describe('CustomCursor', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('renderiza un elemento aria-hidden con (pointer: fine) y limpia cursor:none', () => {
+  it('renderiza un elemento aria-hidden con (pointer: fine) y limpia la clase has-custom-cursor', () => {
     mockMatchMedia({ [FINE]: true })
     const { container, unmount } = render(<CustomCursor />)
     expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull()
-    expect(document.documentElement.style.cursor).toBe('none')
+    expect(document.documentElement).toHaveClass('has-custom-cursor')
     unmount()
-    expect(document.documentElement.style.cursor).toBe('')
+    expect(document.documentElement).not.toHaveClass('has-custom-cursor')
   })
 })

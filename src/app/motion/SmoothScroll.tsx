@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import Lenis from 'lenis'
+import 'lenis/dist/lenis.css'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion'
 import { SmoothScrollContext, lenisRef } from './smooth-scroll-context'
 
