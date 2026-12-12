@@ -64,9 +64,12 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
       initial={reduced ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)' }}
       animate={reduced ? { opacity: 1 } : { clipPath: 'inset(0 0 0% 0)' }}
       transition={{ duration: reduced ? DURATION.micro : DURATION.section, ease: EASE }}
-      className="fixed inset-0 z-[60] flex flex-col bg-bg text-fg"
+      // En pantallas bajas el contenido no cabe: el overlay se desplaza por sí mismo (Lenis está
+      // detenido y la página bloqueada), sin encadenar el scroll a la página de debajo.
+      data-lenis-prevent=""
+      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-bg text-fg"
     >
-      <div className="flex items-center justify-between px-6 py-5 md:px-10">
+      <div className="flex shrink-0 items-center justify-between px-6 py-5 md:px-10">
         <span className="font-mono text-sm tracking-widest text-fg-muted">SL</span>
         <button
           type="button"
@@ -77,8 +80,9 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
         </button>
       </div>
 
-      <nav className="flex flex-1 flex-col justify-center px-6 md:px-10">
-        <ul className="flex flex-col gap-1">
+      {/* `my-auto` centra sin desbordar por arriba (a diferencia de justify-center) cuando no cabe. */}
+      <nav className="flex flex-1 flex-col px-6 md:px-10">
+        <ul className="my-auto flex flex-col gap-1">
           {SECTION_IDS.map((id) => {
             const isActive = active === id
             return (
@@ -90,7 +94,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                     e.preventDefault()
                     go(id)
                   }}
-                  className={`font-display text-4xl leading-tight transition-colors hover:text-accent-text md:text-6xl ${
+                  className={`font-display text-[clamp(2rem,min(7svh,10vw),3.75rem)] leading-tight transition-colors hover:text-accent-text ${
                     isActive ? 'text-accent-text' : 'text-fg'
                   }`}
                 >
@@ -102,7 +106,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
         </ul>
       </nav>
 
-      <div className="flex flex-wrap items-center gap-6 px-6 py-6 md:px-10">
+      <div className="flex shrink-0 flex-wrap items-center gap-6 px-6 py-6 md:px-10">
         <div role="group" aria-label={t.nav.language} className="flex gap-2">
           {LANGUAGES.map((code) => (
             <button

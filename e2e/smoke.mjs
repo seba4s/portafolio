@@ -76,9 +76,9 @@ async function waitForServer(preview, timeoutMs = 20000) {
 }
 
 /** Contexto con tema y movimiento fijados antes de que cargue la app. */
-async function newPage(browser, { width, theme = 'dark', reducedMotion = 'no-preference' }) {
+async function newPage(browser, { width, height, theme = 'dark', reducedMotion = 'no-preference' }) {
   const context = await browser.newContext({
-    viewport: { width, height: width < 768 ? 812 : 900 },
+    viewport: { width, height: height ?? (width < 768 ? 812 : 900) },
     deviceScaleFactor: 1,
     reducedMotion,
     colorScheme: theme,
@@ -163,6 +163,29 @@ async function run() {
       await page.goto(`${BASE}/?proyecto=foo`, { waitUntil: 'networkidle' })
       await page.waitForTimeout(500)
       check((await page.getByRole('dialog').count()) === 0, '/?proyecto=foo no muestra ningún diálogo')
+      check(errors.length === 0, `sin errores de consola${errors.length ? `: ${errors.join(' | ')}` : ''}`)
+      await context.close()
+    }
+
+    console.log('\n[menú en pantallas bajas]')
+    for (const [width, height] of [
+      [1366, 657],
+      [667, 375],
+    ]) {
+      const { context, page, errors } = await newPage(browser, { width, height })
+      await page.goto(BASE, { waitUntil: 'networkidle' })
+      await page.getByRole('button', { name: /^Menú/ }).click()
+      const dialog = page.getByRole('dialog')
+      await dialog.waitFor({ state: 'visible', timeout: 5000 })
+      await page.waitForTimeout(900) // entrada del overlay (clip-path)
+      const themeButton = dialog.getByRole('button', { name: /^Tema:/ })
+      await themeButton.scrollIntoViewIfNeeded()
+      await page.waitForTimeout(200)
+      const box = await themeButton.boundingBox()
+      const inViewport = box !== null && box.y >= 0 && box.y + box.height <= height && box.x + box.width <= width
+      check(inViewport, `${width}×${height}: el botón de tema del menú se puede alcanzar (y=${box?.y ?? '–'})`)
+      check(await themeButton.isVisible(), `${width}×${height}: el botón de tema es visible`)
+      await page.screenshot({ path: join(SHOTS, `menu-${width}x${height}.png`) })
       check(errors.length === 0, `sin errores de consola${errors.length ? `: ${errors.join(' | ')}` : ''}`)
       await context.close()
     }
