@@ -1,0 +1,328 @@
+/*
+ * Teclado de skills en CSS 3D.
+ * Cada tecla es un prisma: la base (el <button>, en el plano del tablero), dos laterales
+ * (::before = frente, ::after = izquierda) que se levantan con rotateX/rotateY y la cara superior
+ * (.kb-cap) a translateZ(--depth). Presionar baja la cara --travel y encoge los laterales
+ * (--sink = (depth - travel) / depth) para que la tecla se vea más corta, no solo desplazada.
+ * Los colores de los laterales se derivan del color de la tecla (--key) con color-mix.
+ * Solo se animan transform y opacity.
+ */
+
+.kb-stage {
+  --tilt-x: 0deg;
+  --tilt-z: 0deg;
+  display: grid;
+  place-items: center;
+  perspective: 1200px;
+  /* En móvil el punto de fuga va arriba: la fila superior no se separa de la pantalla de skills. */
+  perspective-origin: 50% 0;
+  padding-block: 0 2.5rem;
+  /* Resplandor lima bajo el tablero. */
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 9%, transparent), transparent);
+}
+
+.kb-board {
+  --cap: auto;
+  --depth: 22px;
+  --travel: 8px;
+  --sink: 0.6364; /* (22 - 8) / 22 */
+  --hover-sink: 1;
+  --gap: 10px;
+  --plate: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+  /* Más angosto que la columna: la perspectiva ensancha la fila inferior. */
+  width: calc(100% - 2rem);
+  max-width: 21rem;
+  padding: 12px;
+  border-radius: 22px;
+  background-color: var(--surface);
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 7%, transparent) 1px, transparent 1.6px);
+  background-size: 14px 14px;
+  border: 1px solid var(--border);
+  transform-style: preserve-3d;
+  transform: rotateX(20deg);
+  transition: transform 300ms var(--ease);
+}
+
+/* Grosor de la placa: frente y lateral izquierdo, hacia abajo (-z). */
+.kb-board::before,
+.kb-board::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--surface) 70%, black);
+}
+
+.kb-board::before {
+  left: 18px;
+  right: 18px;
+  top: 100%;
+  height: var(--plate);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+
+.kb-board::after {
+  top: 18px;
+  bottom: 18px;
+  right: 100%;
+  width: var(--plate);
+  transform-origin: right;
+  transform: rotateY(-90deg);
+  background: color-mix(in srgb, var(--surface) 55%, black);
+}
+
+@media (min-width: 768px) {
+  .kb-stage {
+    perspective-origin: 50% 50%;
+    padding-block: 4rem 5rem;
+  }
+
+  .kb-board {
+    --cap: 80px;
+    --depth: 24px;
+    --sink: 0.6667; /* (24 - 8) / 24 */
+    --hover-sink: 0.875; /* (24 - 3) / 24 */
+    --gap: 12px;
+    --plate: 18px;
+    grid-template-columns: repeat(6, var(--cap));
+    width: auto;
+    max-width: none;
+    padding: 18px;
+    border-radius: 28px;
+    transform: rotateX(calc(55deg + var(--tilt-x))) rotateZ(calc(-45deg + var(--tilt-z)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .kb-board {
+    --cap: 94px;
+  }
+}
+
+/* --- Tecla --------------------------------------------------------------- */
+
+.kb-key {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--key) 45%, black);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, black 35%, transparent),
+    6px 8px 16px color-mix(in srgb, black 40%, transparent);
+  transform-style: preserve-3d;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  /* Bajo xl la ficha de lectura queda fija (sticky top-20 + min-h ~9.5rem): al enfocar una tecla
+     con el teclado, el navegador la deja por debajo de la ficha en vez de esconderla detrás. */
+  scroll-margin-top: 16rem;
+}
+
+@media (min-width: 1280px) {
+  .kb-key {
+    scroll-margin-top: 6rem;
+  }
+}
+
+.kb-key::before,
+.kb-key::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  transition: transform 120ms var(--ease);
+}
+
+/* Frente (+y): se levanta desde el borde inferior. */
+.kb-key::before {
+  left: 3px;
+  right: 3px;
+  top: 100%;
+  height: var(--depth);
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--key) 55%, black),
+    color-mix(in srgb, var(--key) 75%, black)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 8%, transparent);
+}
+
+/* Izquierda (-x): se levanta desde el borde izquierdo. */
+.kb-key::after {
+  top: 3px;
+  bottom: 3px;
+  right: 100%;
+  width: var(--depth);
+  transform-origin: right;
+  transform: rotateY(90deg);
+  background: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--key) 45%, black),
+    color-mix(in srgb, var(--key) 62%, black)
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, white 8%, transparent);
+}
+
+.kb-cap {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: 8px 9px 9px;
+  border-radius: 12px;
+  text-align: left;
+  background-color: var(--key);
+  background-image:
+    radial-gradient(120% 90% at 30% 20%, color-mix(in srgb, white 22%, transparent), transparent 60%),
+    linear-gradient(to bottom, transparent 55%, color-mix(in srgb, black 12%, transparent));
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, white 16%, transparent),
+    inset 0 -3px 0 color-mix(in srgb, black 16%, transparent);
+  transform: translateZ(var(--depth));
+  transition: transform 120ms var(--ease);
+}
+
+.kb-cap-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kb-cap-hotkey {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* LED de "tecla activa": lima con aro del color del texto para verse sobre cualquier keycap. */
+.kb-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow:
+    0 0 0 1.5px var(--ink),
+    0 0 10px 2px color-mix(in srgb, var(--accent) 70%, transparent);
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+
+.kb-cap-icon {
+  display: grid;
+  place-items: center;
+}
+
+.skill-mono {
+  font-family: var(--font-display);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.kb-cap-label {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1023.98px) {
+  .kb-cap {
+    padding: 7px 8px 8px;
+  }
+
+  .kb-cap-label {
+    font-size: 10.5px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kb-cap {
+    padding: 9px 10px 10px;
+  }
+
+  .kb-cap-hotkey,
+  .kb-cap-label {
+    font-size: 12.5px;
+  }
+
+  .skill-mono {
+    font-size: 27px;
+  }
+}
+
+/* --- Estados --------------------------------------------------------------- */
+
+@media (hover: hover) {
+  .kb-key:hover .kb-cap {
+    transform: translateZ(calc(var(--depth) * var(--hover-sink)));
+  }
+
+  .kb-key:hover::before {
+    transform: rotateX(90deg) scaleY(var(--hover-sink));
+  }
+
+  .kb-key:hover::after {
+    transform: rotateY(90deg) scaleX(var(--hover-sink));
+  }
+}
+
+.kb-key:active .kb-cap,
+.kb-key[data-pressed='true'] .kb-cap {
+  transform: translateZ(calc(var(--depth) - var(--travel)));
+}
+
+.kb-key:active::before,
+.kb-key[data-pressed='true']::before {
+  transform: rotateX(90deg) scaleY(var(--sink));
+}
+
+.kb-key:active::after,
+.kb-key[data-pressed='true']::after {
+  transform: rotateY(90deg) scaleX(var(--sink));
+}
+
+.kb-key[data-pressed='true'] .kb-led {
+  opacity: 1;
+}
+
+/* El anillo de foco va en la cara superior: la base queda tapada por la tecla. */
+.kb-key:focus-visible {
+  outline: none;
+}
+
+/*
+ * En la vista isométrica los laterales tapan parte de un outline exterior, así que el anillo de foco
+ * (lima en oscuro, oliva en claro) también se dibuja dentro de la cara, con un filete del color de
+ * fondo para separarlo del keycap.
+ */
+.kb-key:focus-visible .kb-cap {
+  outline: 3px solid var(--focus);
+  outline-offset: 1px;
+  box-shadow:
+    inset 0 0 0 3px var(--focus),
+    inset 0 0 0 5px var(--bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-board,
+  .kb-cap,
+  .kb-key::before,
+  .kb-key::after,
+  .kb-led {
+    transition: none;
+  }
+}

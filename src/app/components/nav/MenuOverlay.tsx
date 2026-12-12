@@ -6,9 +6,16 @@ import { useLanguage, type Language } from '../../context/language-context'
 import { useTheme } from '../../context/theme-context'
 import { useTranslations } from '../../i18n/translations'
 import { DURATION, EASE, scrollToSection, usePrefersReducedMotion, useSmoothScroll } from '../../motion'
+import { useModal } from '../../hooks/useModal'
 
 const LANGUAGES: readonly Language[] = ['es', 'en', 'pt', 'fr']
-const FOCUSABLE = 'a[href], button:not([disabled])'
+/** Cada idioma se nombra en sí mismo (con su `lang`), sea cual sea el idioma de la interfaz. */
+const ENDONYMS: Record<Language, string> = {
+  es: 'Español',
+  en: 'English',
+  pt: 'Português',
+  fr: 'Français',
+}
 
 interface MenuOverlayProps {
   open: boolean
@@ -23,6 +30,8 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
   const reduced = usePrefersReducedMotion()
   const active = useActiveSection(SECTION_IDS)
   const dialogRef = useRef<HTMLDivElement>(null)
+  // Sección elegida: al cerrar recibe el foco en vez del botón «Menú».
+  const sectionRef = useRef<HTMLElement | null>(null)
 
   const labels: Record<(typeof SECTION_IDS)[number], string> = {
     inicio: t.nav.home,
@@ -34,54 +43,24 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
     contacto: t.nav.contact,
   }
 
-  // Bloqueo de scroll + marca en body mientras está abierto.
+  const onKeyDown = useModal(open, dialogRef, onClose, { returnFocus: sectionRef })
+
+  // Marca en body mientras está abierto (el teclado de skills ignora atajos con el menú abierto).
   useEffect(() => {
     if (!open) return
     document.body.dataset.menuOpen = 'true'
-    const prevOverflow = document.body.style.overflow
-    if (lenis) lenis.stop()
-    else document.body.style.overflow = 'hidden'
     return () => {
       delete document.body.dataset.menuOpen
-      if (lenis) lenis.start()
-      else document.body.style.overflow = prevOverflow
     }
-  }, [open, lenis])
-
-  // Foco inicial y restauración al cerrar.
-  useEffect(() => {
-    if (!open) return
-    const previous = document.activeElement as HTMLElement | null
-    dialogRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
-    return () => previous?.focus()
   }, [open])
 
   if (!open) return null
 
-  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === 'Escape') {
-      e.stopPropagation()
-      onClose()
-      return
-    }
-    if (e.key !== 'Tab') return
-    const items = Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])
-    if (items.length === 0) return
-    const first = items[0]
-    const last = items[items.length - 1]
-    const current = document.activeElement
-    if (e.shiftKey && (current === first || !dialogRef.current?.contains(current))) {
-      e.preventDefault()
-      last.focus()
-    } else if (!e.shiftKey && (current === last || !dialogRef.current?.contains(current))) {
-      e.preventDefault()
-      first.focus()
-    }
-  }
-
   const go = (id: string) => {
     // Lenis ignora scrollTo mientras está detenido: reanudar antes de desplazar.
     lenis?.start()
+    // El foco va a la sección (tabIndex=-1) al cerrar, con preventScroll: el desplazamiento ya empezó.
+    sectionRef.current = document.getElementById(id)
     onClose()
     scrollToSection(id)
   }
@@ -96,9 +75,12 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
       initial={reduced ? { opacity: 0 } : { clipPath: 'inset(0 0 100% 0)' }}
       animate={reduced ? { opacity: 1 } : { clipPath: 'inset(0 0 0% 0)' }}
       transition={{ duration: reduced ? DURATION.micro : DURATION.section, ease: EASE }}
-      className="fixed inset-0 z-[60] flex flex-col bg-bg text-fg"
+      // En pantallas bajas el contenido no cabe: el overlay se desplaza por sí mismo (Lenis está
+      // detenido y la página bloqueada), sin encadenar el scroll a la página de debajo.
+      data-lenis-prevent=""
+      className="fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-bg text-fg"
     >
-      <div className="flex items-center justify-between px-6 py-5 md:px-10">
+      <div className="flex shrink-0 items-center justify-between px-6 py-5 md:px-10">
         <span className="font-mono text-sm tracking-widest text-fg-muted">SL</span>
         <button
           type="button"
@@ -109,8 +91,9 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
         </button>
       </div>
 
-      <nav className="flex flex-1 flex-col justify-center px-6 md:px-10">
-        <ul className="flex flex-col gap-1">
+      {/* `my-auto` centra sin desbordar por arriba (a diferencia de justify-center) cuando no cabe. */}
+      <nav className="flex flex-1 flex-col px-6 md:px-10">
+        <ul className="my-auto flex flex-col gap-1">
           {SECTION_IDS.map((id) => {
             const isActive = active === id
             return (
@@ -122,7 +105,7 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                     e.preventDefault()
                     go(id)
                   }}
-                  className={`font-display text-4xl leading-tight transition-colors hover:text-accent-text md:text-6xl ${
+                  className={`font-display text-[clamp(2rem,min(7svh,10vw),3.75rem)] leading-tight transition-colors hover:text-accent-text ${
                     isActive ? 'text-accent-text' : 'text-fg'
                   }`}
                 >
@@ -134,14 +117,15 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
         </ul>
       </nav>
 
-      <div className="flex flex-wrap items-center gap-6 px-6 py-6 md:px-10">
+      <div className="flex shrink-0 flex-wrap items-center gap-6 px-6 py-6 md:px-10">
         <div role="group" aria-label={t.nav.language} className="flex gap-2">
           {LANGUAGES.map((code) => (
             <button
               key={code}
               type="button"
               lang={code}
-              aria-label={t.language[code]}
+              // Incluye el código visible para que el nombre contenga la etiqueta (WCAG 2.5.3).
+              aria-label={`${ENDONYMS[code]} (${code.toUpperCase()})`}
               aria-pressed={language === code}
               onClick={() => setLanguage(code)}
               className={`rounded-full border px-3 py-1.5 font-mono text-xs uppercase transition-colors ${

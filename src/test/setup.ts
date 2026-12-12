@@ -42,14 +42,54 @@ export function mockMatchMedia(matches: Record<string, boolean> = {}) {
   }
 }
 
+const observers = new Set<FakeIntersectionObserver>()
+
+/** IntersectionObserver falso: no dispara nada salvo que un test llame a `setIntersecting`. */
 class FakeIntersectionObserver {
   readonly root = null
   readonly rootMargin = ''
   readonly thresholds = []
-  observe = vi.fn()
-  unobserve = vi.fn()
-  disconnect = vi.fn()
+  readonly targets = new Set<Element>()
+  readonly callback: IntersectionObserverCallback
+  constructor(callback: IntersectionObserverCallback) {
+    this.callback = callback
+    observers.add(this)
+  }
+  observe = vi.fn((el: Element) => {
+    this.targets.add(el)
+  })
+  unobserve = vi.fn((el: Element) => {
+    this.targets.delete(el)
+  })
+  disconnect = vi.fn(() => {
+    this.targets.clear()
+    observers.delete(this)
+  })
   takeRecords = () => []
+}
+
+/**
+ * Simula que `target` entra (o sale) del viewport en todos los observers que lo observan;
+ * sin `target`, afecta a todo elemento observado. Envolver en `act()`.
+ */
+export function setIntersecting(isIntersecting: boolean, target?: Element) {
+  for (const observer of [...observers]) {
+    const hits = [...observer.targets].filter((el) => !target || el === target)
+    if (hits.length === 0) continue
+    const entries = hits.map(
+      (el) =>
+        ({
+          target: el,
+          isIntersecting,
+          intersectionRatio: isIntersecting ? 1 : 0,
+          time: 0,
+          boundingClientRect: el.getBoundingClientRect(),
+          intersectionRect: el.getBoundingClientRect(),
+          rootBounds: null,
+        }) as IntersectionObserverEntry,
+    )
+    observer.callback(entries, observer as unknown as IntersectionObserver)
+  }
 }
 
 mockMatchMedia()

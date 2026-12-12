@@ -1,0 +1,31 @@
+/* Textura de las portadas diseñadas: retícula de puntos con el color del texto. */
+.project-cover {
+  background-image: radial-gradient(color-mix(in srgb, var(--fg) 10%, transparent) 1px, transparent 1.6px);
+  background-size: 18px 18px;
+  background-position: 9px 9px;
+}
+
+@keyframes project-cover-typing {
+  0%, 60%, 100% { opacity: 0.25; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes project-cover-ping {
+  0% { opacity: 0.6; transform: scale(1); }
+  80%, 100% { opacity: 0; transform: scale(3.2); }
+}
+
+.project-cover-typing,
+.project-cover-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-cover-typing { animation: project-cover-typing 1.4s ease-in-out infinite; }
+  .project-cover-ping { animation: project-cover-ping 2s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-cover-ping { opacity: 0; }
+}

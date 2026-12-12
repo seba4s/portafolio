@@ -1,3 +1,6 @@
-This Figma Make file includes components from [shadcn/ui](https://ui.shadcn.com/) used under [MIT license](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md).
+# Atribuciones
 
-This Figma Make file includes photos from [Unsplash](https://unsplash.com) used under [license](https://unsplash.com/license).
+Este portafolio usa los siguientes recursos de terceros:
+
+- Tipografías [Inter](https://rsms.me/inter/), [Space Grotesk](https://github.com/floriankarsten/space-grotesk) y [JetBrains Mono](https://www.jetbrains.com/lp/mono/), distribuidas con [Fontsource](https://fontsource.org/) bajo la [SIL Open Font License 1.1](https://openfontlicense.org/).
+- Iconos de [Lucide](https://lucide.dev/) bajo [licencia ISC](https://lucide.dev/license).

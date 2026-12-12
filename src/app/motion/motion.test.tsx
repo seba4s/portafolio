@@ -1,4 +1,4 @@
-import { act, render, renderHook, screen } from '@testing-library/react'
+import { act, fireEvent, render, renderHook, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { mockMatchMedia } from '../../test/setup'
 
@@ -65,5 +65,25 @@ describe('CustomCursor', () => {
     expect(document.documentElement).toHaveClass('has-custom-cursor')
     unmount()
     expect(document.documentElement).not.toHaveClass('has-custom-cursor')
+  })
+
+  it('sobre un objetivo interactivo pasa a anillo con relleno transparente (no tapa el objetivo)', () => {
+    mockMatchMedia({ [FINE]: true })
+    const { container } = render(
+      <>
+        <CustomCursor />
+        <button type="button">objetivo</button>
+        <p>texto</p>
+      </>,
+    )
+    const cursor = container.querySelector('[data-cursor-state]') as HTMLElement
+    const ring = container.querySelector('[data-cursor-ring]') as HTMLElement
+    expect(cursor).toHaveAttribute('data-cursor-state', 'dot')
+    act(() => void fireEvent.pointerMove(screen.getByRole('button', { name: 'objetivo' })))
+    expect(cursor).toHaveAttribute('data-cursor-state', 'ring')
+    expect(ring).toHaveClass('bg-transparent')
+    expect(ring.className).not.toMatch(/\bbg-accent\b/)
+    act(() => void fireEvent.pointerMove(screen.getByText('texto')))
+    expect(cursor).toHaveAttribute('data-cursor-state', 'dot')
   })
 })
