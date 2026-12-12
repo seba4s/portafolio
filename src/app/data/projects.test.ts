@@ -43,6 +43,12 @@ describe('PROJECTS', () => {
     }
   });
 
+  it('metric values are language-neutral (numbers, symbols or known acronyms)', () => {
+    for (const p of PROJECTS)
+      for (const m of p.metrics)
+        if (m.value !== undefined) expect(m.value).toMatch(/^[~\d.,/+%kKM ]+$|^(CI|OSPF)$/);
+  });
+
   it('never mentions excluded topics in stack, names or texts', () => {
     const banned = /consumo|pyspark|power bi/i;
     const blob = JSON.stringify([

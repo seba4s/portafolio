@@ -104,17 +104,17 @@ export const translations = {
       aiTag: 'IA',
     },
     projectItems: {
-      "clinican": {
-        "tagline": "Agenda de escritorio sin internet para una peluquería canina real, con recordatorios por WhatsApp",
-        "role": "Autor único",
-        "summary": "Programa de escritorio para Windows 11 que maneja la agenda de la peluquería canina de CLINICAN, Unidad Médica Veterinaria, sin necesidad de internet. Es mi proyecto integrador de Arquitectura de Software.",
-        "highlights": [
+      clinican: {
+        tagline: "Agenda de escritorio sin internet para una peluquería canina real, con recordatorios por WhatsApp",
+        role: "Autor único",
+        summary: "Programa de escritorio para Windows 11 que maneja la agenda de la peluquería canina de CLINICAN, Unidad Médica Veterinaria, sin necesidad de internet. Es mi proyecto integrador de Arquitectura de Software.",
+        highlights: [
           "Cupos por franja (2 de máquina, 1 grande, 1 tijera y 1 complicado) contados en la misma transacción que crea el turno: dos personas no pueden tomar el último a la vez.",
           "Recordatorios por WhatsApp 24 horas y 1 hora antes del turno; si un envío falla, se reintenta a los 1, 5 y 15 minutos.",
           "Cada escritura queda en auditoría, con respaldo diario y al cerrar (se guardan los últimos 30).",
           "385 pruebas con pytest (regla de capas, concurrencia, rendimiento sobre cinco años de datos y funcionamiento sin red) e integración continua en Windows y Ubuntu."
         ],
-        "architecture": [
+        architecture: [
           "dominio/: reglas puras (agenda, cupos, estados, abonos, precios, teléfonos), sin base de datos ni red.",
           "datos/: conexión a SQLite, migraciones y repositorios; es el único lugar con SQL.",
           "servicios/: casos de uso como agenda, clientes, fichas, bandeja de recordatorios, respaldos y auditoría.",
@@ -123,17 +123,17 @@ export const translations = {
           "Una prueba automática verifica que el SQL solo esté en datos/ y la red solo en adaptadores/."
         ]
       },
-      "streamchat": {
-        "tagline": "Chat grupal en tiempo real con «está escribiendo…» sobre microservicios",
-        "role": "Desarrollo en equipo",
-        "summary": "Chat grupal en tiempo real con indicador de «está escribiendo…», construido como 7 microservicios Java que se comunican por RabbitMQ y Apache Kafka. Todo se levanta con Docker Compose y se desplegó en AWS.",
-        "highlights": [
+      streamchat: {
+        tagline: "Chat grupal en tiempo real con «está escribiendo…» sobre microservicios",
+        role: "Desarrollo en equipo",
+        summary: "Chat grupal en tiempo real con indicador de «está escribiendo…», construido como 7 microservicios Java que se comunican por RabbitMQ y Apache Kafka. Todo se levanta con Docker Compose y se desplegó en AWS.",
+        highlights: [
           "El aviso de escritura desaparece unos 4 segundos después de dejar de teclear; en una prueba, 527 eventos de tecleo produjeron solo 44 transiciones gracias al debounce.",
           "Si se cae una réplica de chat_api, Nginx reintenta en la otra: en la prueba, 100 de 100 mensajes llegaron en orden.",
           "Si Kafka se cae, el mensaje espera en la cola de RabbitMQ y llega al volver.",
           "531 pruebas unitarias en unas 7.000 líneas de Java."
         ],
-        "architecture": [
+        architecture: [
           "7 servicios: chat_api, chat_backend, audit_bridge, analytics_service, typing_api, typing_processor y status_backend.",
           "El mensaje y el tecleo solo comparten el navegador y Nginx, que también hace de gateway.",
           "La auditoría sale del mismo RabbitMQ que entrega el mensaje, así que si Kafka se cae el chat sigue funcionando.",
@@ -141,17 +141,17 @@ export const translations = {
           "Docker Compose con 16 contenedores; despliegue en AWS EC2 t3.large con Ubuntu 24.04."
         ]
       },
-      "pulso": {
-        "tagline": "App web de bienestar estudiantil: check-in diario, estadísticas y respiración guiada",
-        "role": "Check-in diario, inicio y Bienestar U, con sus pruebas",
-        "summary": "App web de bienestar estudiantil hecha en Angular 21, en equipo de tres. Permite registrar un check-in diario, ver historial y estadísticas, programar recordatorios, hacer ejercicios de respiración y encontrar los servicios de Bienestar U.",
-        "highlights": [
+      pulso: {
+        tagline: "App web de bienestar estudiantil: check-in diario, estadísticas y respiración guiada",
+        role: "Check-in diario, inicio y Bienestar U, con sus pruebas",
+        summary: "App web de bienestar estudiantil hecha en Angular 21, en equipo de tres. Permite registrar un check-in diario, ver historial y estadísticas, programar recordatorios, hacer ejercicios de respiración y encontrar los servicios de Bienestar U.",
+        highlights: [
           "Check-in diario de 6 pasos: ánimo, sueño, agua, ejercicio, estrés y resumen.",
           "Inicio con progreso del día, contador de agua, racha y alerta empática tras 3 días con ánimo «Muy mal».",
           "Bienestar U: servicios de la universidad con filtro por categoría y botón de contacto.",
           "39 archivos de prueba y unas 270 pruebas con Vitest, incluidas 4 de integración."
         ],
-        "architecture": [
+        architecture: [
           "Código separado en pages/ (22 pantallas), domain/ (componentes reutilizables por tema), models/ (interfaces y funciones compartidas, como el cálculo de racha) y guards/.",
           "Estado con Signals y formularios reactivos; los componentes se comunican con @Input y @Output.",
           "Dos guards en Angular Router: 18 rutas exigen sesión y 4 solo se abren sin sesión.",
@@ -159,44 +159,44 @@ export const translations = {
         ]
       },
       "one-game": {
-        "tagline": "Réplica del clásico juego de cartas UNO para 2-4 jugadores, con bots",
-        "role": "Proyecto Full Stack",
-        "summary": "Es una réplica completa y fiel del clásico juego de cartas UNO, desarrollada con Next.js 15, TypeScript y Tailwind CSS. Incluye soporte para 2-4 jugadores (con IA para bots), todas las cartas especiales (+2, +4, Saltar, Invertir y Comodín), animaciones 3D suaves y un diseño visual espectacular con efecto glassmorphism y fondo galáctico.",
-        "highlights": [
+        tagline: "Réplica del clásico juego de cartas UNO para 2-4 jugadores, con bots",
+        role: "Proyecto Full Stack",
+        summary: "Es una réplica completa y fiel del clásico juego de cartas UNO, desarrollada con Next.js 15, TypeScript y Tailwind CSS. Incluye soporte para 2-4 jugadores (con IA para bots), todas las cartas especiales (+2, +4, Saltar, Invertir y Comodín), animaciones 3D suaves y un diseño visual espectacular con efecto glassmorphism y fondo galáctico.",
+        highlights: [
           "Soporte para 2-4 jugadores, con IA para los bots.",
           "Todas las cartas especiales: +2, +4, Saltar, Invertir y Comodín.",
           "Animaciones 3D suaves y diseño con efecto glassmorphism y fondo galáctico."
         ],
-        "architecture": []
+        architecture: []
       },
-      "codex": {
-        "tagline": "Videojuego 2D de acción: un antivirus humanoide recorre el ciberespacio",
-        "role": "Equipo de 3",
-        "summary": "Videojuego 2D de acción, aventura y disparos hecho en Unity 6, en equipo de tres. El protagonista es CÓDIGO-7, un antivirus humanoide que recorre un ciberespacio, guiado por LUMA, contra el antagonista ERASER-Ω.",
-        "highlights": [
+      codex: {
+        tagline: "Videojuego 2D de acción: un antivirus humanoide recorre el ciberespacio",
+        role: "Equipo de 3",
+        summary: "Videojuego 2D de acción, aventura y disparos hecho en Unity 6, en equipo de tres. El protagonista es CÓDIGO-7, un antivirus humanoide que recorre un ciberespacio, guiado por LUMA, contra el antagonista ERASER-Ω.",
+        highlights: [
           "Movimiento con correr, saltar, agacharse y dash con invencibilidad breve; teclado y gamepad.",
           "Cuatro tipos de enemigos: estático, de patrulla, que dispara proyectiles y cuerpo a cuerpo.",
           "5 mejoras de hasta 5 niveles, compradas con los datos recolectados.",
           "8 escenas de tutorial y el Nivel 1 (Disco Duro), con hasta 5 ranuras de guardado."
         ],
-        "architecture": [
+        architecture: [
           "Unas 5.600 líneas de C# en 54 scripts, organizados en Player, Enemies, Upgrades, UI, Systems, Tutorial e Interactables.",
           "Singletons persistentes entre escenas (TutorialManager y DataManager) y eventos de Unity para avisar cuando se recolecta un dato.",
           "Mejoras como ScriptableObjects, uno por mejora; PlayerPrefs para las ranuras de guardado, la moneda y los niveles de mejora.",
           "Input System con acciones creadas por código; gráficos con Universal Render Pipeline 2D."
         ]
       },
-      "kuntur": {
-        "tagline": "Red corporativa de 5 ciudades con OSPF, servicios y 4G",
-        "role": "Diseño de la red",
-        "summary": "Red corporativa de KUNTUR Logística para cinco ciudades, simulada en Cisco Packet Tracer 9.0.1 y configurada con Cisco IOS por línea de comandos. Primero fue lineal y luego pasó a topología en anillo, por pedido del profesor.",
-        "highlights": [
+      kuntur: {
+        tagline: "Red corporativa de 5 ciudades con OSPF, servicios y 4G",
+        role: "Diseño de la red",
+        summary: "Red corporativa de KUNTUR Logística para cinco ciudades, simulada en Cisco Packet Tracer 9.0.1 y configurada con Cisco IOS por línea de comandos. Primero fue lineal y luego pasó a topología en anillo, por pedido del profesor.",
+        highlights: [
           "OSPF entre las cinco sedes, con redistribución de rutas estáticas.",
           "Servidores independientes por ciudad, con página web corporativa y correo (SMTP y POP3).",
           "Red inalámbrica con puntos de acceso y torres celulares 4G con su Central Office y subred propia en cada ciudad, más cámaras de vigilancia IoT.",
           "En la versión final, IP y gateway estáticos en todos los dispositivos (al inicio se usaba DHCP)."
         ],
-        "architecture": [
+        architecture: [
           "Topología: primero lineal, cada ciudad unida a la más cercana por presupuesto; luego en anillo.",
           "Enlaces WAN seriales entre los routers de las cinco ciudades, por ejemplo R-MOCOA, R-CALI y R-ARMENIA.",
           "Direccionamiento: LAN de clase B y WAN de clase A.",
@@ -205,20 +205,20 @@ export const translations = {
       }
     },
     projectMetrics: {
-      "tests": "tests",
-      "ciWinUbuntu": "Windows + Ubuntu",
-      "linesOfCode": "líneas de código",
-      "microservices": "microservicios",
-      "orderedMessages": "mensajes en orden con una réplica caída",
-      "screens": "pantallas",
-      "csharpScripts": "scripts C#",
-      "upgrades": "mejoras",
-      "tutorials": "tutoriales",
-      "sites": "sedes",
-      "routing": "enrutamiento",
-      "topology": "topología"
+      tests: "tests",
+      ciWinUbuntu: "Windows + Ubuntu",
+      linesOfCode: "líneas de código",
+      microservices: "microservicios",
+      orderedMessages: "mensajes en orden con una réplica caída",
+      screens: "pantallas",
+      csharpScripts: "scripts C#",
+      upgrades: "mejoras",
+      tutorials: "tutoriales",
+      sites: "sedes",
+      routing: "enrutamiento",
+      ringTopology: "Topología en anillo"
     },
-   experience: {
+    experience: {
       timelineTitle: 'Trayectoria',
       stackTitle: 'Stack tecnológico',
       stackIntro: 'Dominio de tecnologías modernas para el desarrollo de aplicaciones web completas y escalables.',
@@ -379,17 +379,17 @@ export const translations = {
       aiTag: 'AI',
     },
     projectItems: {
-      "clinican": {
-        "tagline": "Offline desktop scheduler for a real dog grooming shop, with WhatsApp reminders",
-        "role": "Sole author",
-        "summary": "Windows 11 desktop program that manages the appointment book of the dog grooming shop at CLINICAN, a veterinary medical unit, with no internet connection needed. It is my capstone project for Software Architecture.",
-        "highlights": [
+      clinican: {
+        tagline: "Offline desktop scheduler for a real dog grooming shop, with WhatsApp reminders",
+        role: "Sole author",
+        summary: "Windows 11 desktop program that manages the appointment book of the dog grooming shop at CLINICAN, a veterinary medical unit, with no internet connection needed. It is my capstone project for Software Architecture.",
+        highlights: [
           "Slot capacity per time block (2 machine, 1 large, 1 scissors and 1 complicated) is counted in the same transaction that creates the appointment, so two people cannot take the last one at once.",
           "WhatsApp reminders 24 hours and 1 hour before the appointment; if a send fails, it is retried after 1, 5 and 15 minutes.",
           "Every write is audited, with a daily backup and one on close (the last 30 are kept).",
           "385 pytest tests (layer rule, concurrency, performance over five years of data and offline operation) and continuous integration on Windows and Ubuntu."
         ],
-        "architecture": [
+        architecture: [
           "dominio/: pure rules (schedule, capacity, states, deposits, prices, phone numbers), with no database or network.",
           "datos/: SQLite connection, migrations and repositories; the only place with SQL.",
           "servicios/: use cases such as schedule, clients, service records, reminder outbox, backups and audit.",
@@ -398,17 +398,17 @@ export const translations = {
           "An automated test checks that SQL lives only in datos/ and the network only in adaptadores/."
         ]
       },
-      "streamchat": {
-        "tagline": "Real-time group chat with a \"is typing…\" indicator, built on microservices",
-        "role": "Team development",
-        "summary": "Real-time group chat with an \"is typing…\" indicator, built as 7 Java microservices that communicate through RabbitMQ and Apache Kafka. Everything starts with Docker Compose and was deployed on AWS.",
-        "highlights": [
+      streamchat: {
+        tagline: "Real-time group chat with a \"is typing…\" indicator, built on microservices",
+        role: "Team development",
+        summary: "Real-time group chat with an \"is typing…\" indicator, built as 7 Java microservices that communicate through RabbitMQ and Apache Kafka. Everything starts with Docker Compose and was deployed on AWS.",
+        highlights: [
           "The typing notice disappears about 4 seconds after typing stops; in one test, 527 typing events produced only 44 transitions thanks to debounce.",
           "If a chat_api replica goes down, Nginx retries on the other one: in the test, 100 out of 100 messages arrived in order.",
           "If Kafka goes down, the message waits in the RabbitMQ queue and arrives when it is back.",
           "531 unit tests across roughly 7,000 lines of Java."
         ],
-        "architecture": [
+        architecture: [
           "7 services: chat_api, chat_backend, audit_bridge, analytics_service, typing_api, typing_processor and status_backend.",
           "The message flow and the typing flow share only the browser and Nginx, which also acts as the gateway.",
           "Auditing comes off the same RabbitMQ that delivers the message, so if Kafka goes down the chat keeps working.",
@@ -416,17 +416,17 @@ export const translations = {
           "Docker Compose with 16 containers; deployed on an AWS EC2 t3.large with Ubuntu 24.04."
         ]
       },
-      "pulso": {
-        "tagline": "Student wellbeing web app: daily check-in, statistics and guided breathing",
-        "role": "Daily check-in, home and Bienestar U, with their tests",
-        "summary": "Student wellbeing web app built with Angular 21, by a team of three. It lets users log a daily check-in, view history and statistics, schedule reminders, do breathing exercises and find the university's Bienestar U services.",
-        "highlights": [
+      pulso: {
+        tagline: "Student wellbeing web app: daily check-in, statistics and guided breathing",
+        role: "Daily check-in, home and Bienestar U, with their tests",
+        summary: "Student wellbeing web app built with Angular 21, by a team of three. It lets users log a daily check-in, view history and statistics, schedule reminders, do breathing exercises and find the university's Bienestar U services.",
+        highlights: [
           "6-step daily check-in: mood, sleep, water, exercise, stress and summary.",
           "Home screen with daily progress, water counter, streak and an empathetic alert after 3 days of \"Very bad\" mood.",
           "Bienestar U: university services with a category filter and a contact button.",
           "39 test files and about 270 tests with Vitest, including 4 integration tests."
         ],
-        "architecture": [
+        architecture: [
           "Code split into pages/ (22 screens), domain/ (reusable components by topic), models/ (shared interfaces and functions, such as the streak calculation) and guards/.",
           "State with Signals and reactive forms; components communicate through @Input and @Output.",
           "Two Angular Router guards: 18 routes require a session and 4 open only without one.",
@@ -434,44 +434,44 @@ export const translations = {
         ]
       },
       "one-game": {
-        "tagline": "Replica of the classic UNO card game for 2-4 players, with bots",
-        "role": "Full Stack Project",
-        "summary": "A complete and faithful recreation of the classic UNO card game, built with Next.js 15, TypeScript, and Tailwind CSS. It includes support for 2-4 players (with bot AI), all special cards (+2, +4, Skip, Reverse, and Wild), smooth 3D animations, and a striking visual design with a glassmorphism effect and galactic background.",
-        "highlights": [
+        tagline: "Replica of the classic UNO card game for 2-4 players, with bots",
+        role: "Full Stack Project",
+        summary: "A complete and faithful recreation of the classic UNO card game, built with Next.js 15, TypeScript, and Tailwind CSS. It includes support for 2-4 players (with bot AI), all special cards (+2, +4, Skip, Reverse, and Wild), smooth 3D animations, and a striking visual design with a glassmorphism effect and galactic background.",
+        highlights: [
           "Support for 2-4 players, with AI for the bots.",
           "All special cards: +2, +4, Skip, Reverse and Wild.",
           "Smooth 3D animations and a design with a glassmorphism effect and galactic background."
         ],
-        "architecture": []
+        architecture: []
       },
-      "codex": {
-        "tagline": "2D action game: a humanoid antivirus travels through cyberspace",
-        "role": "Team of 3",
-        "summary": "2D action, adventure and shooter game made in Unity 6 by a team of three. The protagonist is CÓDIGO-7, a humanoid antivirus who travels through cyberspace, guided by LUMA, against the antagonist ERASER-Ω.",
-        "highlights": [
+      codex: {
+        tagline: "2D action game: a humanoid antivirus travels through cyberspace",
+        role: "Team of 3",
+        summary: "2D action, adventure and shooter game made in Unity 6 by a team of three. The protagonist is CÓDIGO-7, a humanoid antivirus who travels through cyberspace, guided by LUMA, against the antagonist ERASER-Ω.",
+        highlights: [
           "Movement with running, jumping, crouching and a dash with brief invincibility; keyboard and gamepad.",
           "Four enemy types: static, patrolling, projectile-shooting and melee.",
           "5 upgrades of up to 5 levels each, bought with the data collected.",
           "8 tutorial scenes and Level 1 (Hard Drive), with up to 5 save slots."
         ],
-        "architecture": [
+        architecture: [
           "About 5,600 lines of C# in 54 scripts, organized into Player, Enemies, Upgrades, UI, Systems, Tutorial and Interactables.",
           "Singletons that persist across scenes (TutorialManager and DataManager) and Unity events to signal when a piece of data is collected.",
           "Upgrades as ScriptableObjects, one per upgrade; PlayerPrefs for save slots, currency and upgrade levels.",
           "Input System with actions created in code; graphics with the Universal Render Pipeline 2D."
         ]
       },
-      "kuntur": {
-        "tagline": "Corporate network across 5 cities with OSPF, services and 4G",
-        "role": "Network design",
-        "summary": "Corporate network for KUNTUR Logística across five cities, simulated in Cisco Packet Tracer 9.0.1 and configured through the Cisco IOS command line. It started as a linear topology and then moved to a ring, at the professor's request.",
-        "highlights": [
+      kuntur: {
+        tagline: "Corporate network across 5 cities with OSPF, services and 4G",
+        role: "Network design",
+        summary: "Corporate network for KUNTUR Logística across five cities, simulated in Cisco Packet Tracer 9.0.1 and configured through the Cisco IOS command line. It started as a linear topology and then moved to a ring, at the professor's request.",
+        highlights: [
           "OSPF across the five sites, with static route redistribution.",
           "Independent servers in each city, with a corporate website and email service (SMTP and POP3).",
           "Wireless network with access points and 4G cell towers with their own Central Office and subnet in every city, plus IoT surveillance cameras.",
           "In the final version, static IP and gateway on every device (DHCP was used at the start)."
         ],
-        "architecture": [
+        architecture: [
           "Topology: first linear, each city linked to the nearest one to fit the budget; then a ring.",
           "Serial WAN links between the routers of the five cities, for example R-MOCOA, R-CALI and R-ARMENIA.",
           "Addressing: class B for the LANs and class A for the WAN.",
@@ -480,20 +480,20 @@ export const translations = {
       }
     },
     projectMetrics: {
-      "tests": "tests",
-      "ciWinUbuntu": "Windows + Ubuntu",
-      "linesOfCode": "lines of code",
-      "microservices": "microservices",
-      "orderedMessages": "messages in order with a replica down",
-      "screens": "screens",
-      "csharpScripts": "C# scripts",
-      "upgrades": "upgrades",
-      "tutorials": "tutorials",
-      "sites": "sites",
-      "routing": "routing",
-      "topology": "topology"
+      tests: "tests",
+      ciWinUbuntu: "Windows + Ubuntu",
+      linesOfCode: "lines of code",
+      microservices: "microservices",
+      orderedMessages: "messages in order with a replica down",
+      screens: "screens",
+      csharpScripts: "C# scripts",
+      upgrades: "upgrades",
+      tutorials: "tutorials",
+      sites: "sites",
+      routing: "routing",
+      ringTopology: "Ring topology"
     },
-   experience: {
+    experience: {
       timelineTitle: 'Journey',
       stackTitle: 'Technology stack',
       stackIntro: 'Strong command of modern technologies for building complete and scalable web applications.',
@@ -654,17 +654,17 @@ export const translations = {
       aiTag: 'IA',
     },
     projectItems: {
-      "clinican": {
-        "tagline": "Agenda de desktop sem internet para um pet shop de cães real, com lembretes por WhatsApp",
-        "role": "Autor único",
-        "summary": "Programa de desktop para Windows 11 que gerencia a agenda do banho e tosa de cães do CLINICAN, Unidade Médica Veterinária, sem precisar de internet. É o meu projeto integrador de Arquitetura de Software.",
-        "highlights": [
+      clinican: {
+        tagline: "Agenda de desktop sem internet para um pet shop de cães real, com lembretes por WhatsApp",
+        role: "Autor único",
+        summary: "Programa de desktop para Windows 11 que gerencia a agenda do banho e tosa de cães do CLINICAN, Unidade Médica Veterinária, sem precisar de internet. É o meu projeto integrador de Arquitetura de Software.",
+        highlights: [
           "Vagas por faixa de horário (2 de máquina, 1 grande, 1 tesoura e 1 complicado) contadas na mesma transação que cria o atendimento: duas pessoas não conseguem pegar a última ao mesmo tempo.",
           "Lembretes por WhatsApp 24 horas e 1 hora antes do atendimento; se um envio falha, é repetido após 1, 5 e 15 minutos.",
           "Cada escrita fica registrada em auditoria, com backup diário e ao fechar (os últimos 30 são guardados).",
           "385 testes com pytest (regra de camadas, concorrência, desempenho sobre cinco anos de dados e funcionamento sem rede) e integração contínua no Windows e no Ubuntu."
         ],
-        "architecture": [
+        architecture: [
           "dominio/: regras puras (agenda, vagas, estados, sinais, preços, telefones), sem banco de dados nem rede.",
           "datos/: conexão com o SQLite, migrações e repositórios; é o único lugar com SQL.",
           "servicios/: casos de uso como agenda, clientes, fichas, caixa de saída de lembretes, backups e auditoria.",
@@ -673,17 +673,17 @@ export const translations = {
           "Um teste automático verifica que o SQL só fica em datos/ e a rede só em adaptadores/."
         ]
       },
-      "streamchat": {
-        "tagline": "Chat em grupo em tempo real com \"está digitando…\" sobre microsserviços",
-        "role": "Desenvolvimento em equipe",
-        "summary": "Chat em grupo em tempo real com indicador de \"está digitando…\", construído como 7 microsserviços Java que se comunicam por RabbitMQ e Apache Kafka. Tudo sobe com Docker Compose e foi implantado na AWS.",
-        "highlights": [
+      streamchat: {
+        tagline: "Chat em grupo em tempo real com \"está digitando…\" sobre microsserviços",
+        role: "Desenvolvimento em equipe",
+        summary: "Chat em grupo em tempo real com indicador de \"está digitando…\", construído como 7 microsserviços Java que se comunicam por RabbitMQ e Apache Kafka. Tudo sobe com Docker Compose e foi implantado na AWS.",
+        highlights: [
           "O aviso de digitação some cerca de 4 segundos depois de parar de digitar; em um teste, 527 eventos de digitação geraram apenas 44 transições graças ao debounce.",
           "Se uma réplica do chat_api cai, o Nginx tenta na outra: no teste, 100 de 100 mensagens chegaram em ordem.",
           "Se o Kafka cai, a mensagem espera na fila do RabbitMQ e chega quando ele volta.",
           "531 testes unitários em cerca de 7.000 linhas de Java."
         ],
-        "architecture": [
+        architecture: [
           "7 serviços: chat_api, chat_backend, audit_bridge, analytics_service, typing_api, typing_processor e status_backend.",
           "A mensagem e a digitação compartilham apenas o navegador e o Nginx, que também faz o papel de gateway.",
           "A auditoria sai do mesmo RabbitMQ que entrega a mensagem; por isso, se o Kafka cai, o chat continua funcionando.",
@@ -691,17 +691,17 @@ export const translations = {
           "Docker Compose com 16 contêineres; implantação em AWS EC2 t3.large com Ubuntu 24.04."
         ]
       },
-      "pulso": {
-        "tagline": "App web de bem-estar estudantil: check-in diário, estatísticas e respiração guiada",
-        "role": "Check-in diário, início e Bienestar U, com seus testes",
-        "summary": "App web de bem-estar estudantil feito em Angular 21, em equipe de três. Permite registrar um check-in diário, ver histórico e estatísticas, programar lembretes, fazer exercícios de respiração e encontrar os serviços do Bienestar U.",
-        "highlights": [
+      pulso: {
+        tagline: "App web de bem-estar estudantil: check-in diário, estatísticas e respiração guiada",
+        role: "Check-in diário, início e Bienestar U, com seus testes",
+        summary: "App web de bem-estar estudantil feito em Angular 21, em equipe de três. Permite registrar um check-in diário, ver histórico e estatísticas, programar lembretes, fazer exercícios de respiração e encontrar os serviços do Bienestar U.",
+        highlights: [
           "Check-in diário em 6 etapas: humor, sono, água, exercício, estresse e resumo.",
           "Tela inicial com progresso do dia, contador de água, sequência e alerta empático após 3 dias com humor \"Muito mal\".",
           "Bienestar U: serviços da universidade com filtro por categoria e botão de contato.",
           "39 arquivos de teste e cerca de 270 testes com Vitest, incluindo 4 de integração."
         ],
-        "architecture": [
+        architecture: [
           "Código separado em pages/ (22 telas), domain/ (componentes reutilizáveis por tema), models/ (interfaces e funções compartilhadas, como o cálculo da sequência) e guards/.",
           "Estado com Signals e formulários reativos; os componentes se comunicam com @Input e @Output.",
           "Dois guards no Angular Router: 18 rotas exigem sessão e 4 só abrem sem sessão.",
@@ -709,44 +709,44 @@ export const translations = {
         ]
       },
       "one-game": {
-        "tagline": "Réplica do clássico jogo de cartas UNO para 2-4 jogadores, com bots",
-        "role": "Projeto Full Stack",
-        "summary": "Uma réplica completa e fiel do clássico jogo de cartas UNO, desenvolvida com Next.js 15, TypeScript e Tailwind CSS. Inclui suporte para 2-4 jogadores (com IA para bots), todas as cartas especiais (+2, +4, Pular, Inverter e Coringa), animações 3D suaves e um design visual marcante com efeito glassmorphism e fundo galáctico.",
-        "highlights": [
+        tagline: "Réplica do clássico jogo de cartas UNO para 2-4 jogadores, com bots",
+        role: "Projeto Full Stack",
+        summary: "Uma réplica completa e fiel do clássico jogo de cartas UNO, desenvolvida com Next.js 15, TypeScript e Tailwind CSS. Inclui suporte para 2-4 jogadores (com IA para bots), todas as cartas especiais (+2, +4, Pular, Inverter e Coringa), animações 3D suaves e um design visual marcante com efeito glassmorphism e fundo galáctico.",
+        highlights: [
           "Suporte para 2-4 jogadores, com IA para os bots.",
           "Todas as cartas especiais: +2, +4, Pular, Inverter e Coringa.",
           "Animações 3D suaves e design com efeito glassmorphism e fundo galáctico."
         ],
-        "architecture": []
+        architecture: []
       },
-      "codex": {
-        "tagline": "Videogame 2D de ação: um antivírus humanoide percorre o ciberespaço",
-        "role": "Equipe de 3",
-        "summary": "Videogame 2D de ação, aventura e tiro feito em Unity 6, em equipe de três. O protagonista é CÓDIGO-7, um antivírus humanoide que percorre um ciberespaço, guiado por LUMA, contra o antagonista ERASER-Ω.",
-        "highlights": [
+      codex: {
+        tagline: "Videogame 2D de ação: um antivírus humanoide percorre o ciberespaço",
+        role: "Equipe de 3",
+        summary: "Videogame 2D de ação, aventura e tiro feito em Unity 6, em equipe de três. O protagonista é CÓDIGO-7, um antivírus humanoide que percorre um ciberespaço, guiado por LUMA, contra o antagonista ERASER-Ω.",
+        highlights: [
           "Movimento com correr, pular, agachar e dash com breve invencibilidade; teclado e gamepad.",
           "Quatro tipos de inimigos: estático, de patrulha, que atira projéteis e corpo a corpo.",
           "5 melhorias de até 5 níveis, compradas com os dados coletados.",
           "8 cenas de tutorial e a Fase 1 (Disco Rígido), com até 5 slots de save."
         ],
-        "architecture": [
+        architecture: [
           "Cerca de 5.600 linhas de C# em 54 scripts, organizados em Player, Enemies, Upgrades, UI, Systems, Tutorial e Interactables.",
           "Singletons persistentes entre cenas (TutorialManager e DataManager) e eventos do Unity para avisar quando um dado é coletado.",
           "Melhorias como ScriptableObjects, um por melhoria; PlayerPrefs para os slots de save, a moeda e os níveis de melhoria.",
           "Input System com ações criadas por código; gráficos com Universal Render Pipeline 2D."
         ]
       },
-      "kuntur": {
-        "tagline": "Rede corporativa de 5 cidades com OSPF, serviços e 4G",
-        "role": "Projeto da rede",
-        "summary": "Rede corporativa da KUNTUR Logística para cinco cidades, simulada no Cisco Packet Tracer 9.0.1 e configurada com Cisco IOS pela linha de comando. Começou linear e depois passou à topologia em anel, a pedido do professor.",
-        "highlights": [
+      kuntur: {
+        tagline: "Rede corporativa de 5 cidades com OSPF, serviços e 4G",
+        role: "Projeto da rede",
+        summary: "Rede corporativa da KUNTUR Logística para cinco cidades, simulada no Cisco Packet Tracer 9.0.1 e configurada com Cisco IOS pela linha de comando. Começou linear e depois passou à topologia em anel, a pedido do professor.",
+        highlights: [
           "OSPF entre as cinco sedes, com redistribuição de rotas estáticas.",
           "Servidores independentes por cidade, com site corporativo e serviço de e-mail (SMTP e POP3).",
           "Rede sem fio com pontos de acesso e torres celulares 4G com seu Central Office e sub-rede própria em cada cidade, além de câmeras de vigilância IoT.",
           "Na versão final, IP e gateway estáticos em todos os dispositivos (no início usava-se DHCP)."
         ],
-        "architecture": [
+        architecture: [
           "Topologia: primeiro linear, cada cidade ligada à mais próxima por orçamento; depois em anel.",
           "Enlaces WAN seriais entre os roteadores das cinco cidades, por exemplo R-MOCOA, R-CALI e R-ARMENIA.",
           "Endereçamento: LAN de classe B e WAN de classe A.",
@@ -755,20 +755,20 @@ export const translations = {
       }
     },
     projectMetrics: {
-      "tests": "testes",
-      "ciWinUbuntu": "Windows + Ubuntu",
-      "linesOfCode": "linhas de código",
-      "microservices": "microsserviços",
-      "orderedMessages": "mensagens em ordem com uma réplica fora do ar",
-      "screens": "telas",
-      "csharpScripts": "scripts C#",
-      "upgrades": "melhorias",
-      "tutorials": "tutoriais",
-      "sites": "sedes",
-      "routing": "roteamento",
-      "topology": "topologia"
+      tests: "testes",
+      ciWinUbuntu: "Windows + Ubuntu",
+      linesOfCode: "linhas de código",
+      microservices: "microsserviços",
+      orderedMessages: "mensagens em ordem com uma réplica fora do ar",
+      screens: "telas",
+      csharpScripts: "scripts C#",
+      upgrades: "melhorias",
+      tutorials: "tutoriais",
+      sites: "sedes",
+      routing: "roteamento",
+      ringTopology: "Topologia em anel"
     },
-   experience: {
+    experience: {
       timelineTitle: 'Trajetoria',
       stackTitle: 'Stack tecnologico',
       stackIntro: 'Dominio de tecnologias modernas para desenvolver aplicacoes web completas e escalaveis.',
@@ -929,17 +929,17 @@ export const translations = {
       aiTag: 'IA',
     },
     projectItems: {
-      "clinican": {
-        "tagline": "Agenda de bureau hors ligne pour un salon de toilettage canin réel, avec rappels WhatsApp",
-        "role": "Auteur unique",
-        "summary": "Programme de bureau pour Windows 11 qui gère l'agenda du salon de toilettage canin de CLINICAN, Unité Médicale Vétérinaire, sans avoir besoin d'internet. C'est mon projet intégrateur d'Architecture logicielle.",
-        "highlights": [
+      clinican: {
+        tagline: "Agenda de bureau hors ligne pour un salon de toilettage canin réel, avec rappels WhatsApp",
+        role: "Auteur unique",
+        summary: "Programme de bureau pour Windows 11 qui gère l'agenda du salon de toilettage canin de CLINICAN, Unité Médicale Vétérinaire, sans avoir besoin d'internet. C'est mon projet intégrateur d'Architecture logicielle.",
+        highlights: [
           "Les places par créneau (2 machine, 1 grand, 1 ciseaux et 1 compliqué) sont comptées dans la même transaction que celle qui crée le rendez-vous : deux personnes ne peuvent pas prendre la dernière en même temps.",
           "Rappels WhatsApp 24 heures et 1 heure avant le rendez-vous ; si un envoi échoue, il est retenté après 1, 5 et 15 minutes.",
           "Chaque écriture est consignée dans un audit, avec une sauvegarde quotidienne et une à la fermeture (les 30 dernières sont conservées).",
           "385 tests avec pytest (règle des couches, concurrence, performance sur cinq ans de données et fonctionnement hors réseau) et intégration continue sous Windows et Ubuntu."
         ],
-        "architecture": [
+        architecture: [
           "dominio/ : règles pures (agenda, places, états, acomptes, prix, téléphones), sans base de données ni réseau.",
           "datos/ : connexion à SQLite, migrations et dépôts ; c'est le seul endroit où il y a du SQL.",
           "servicios/ : cas d'usage comme l'agenda, les clients, les fiches, la boîte d'envoi des rappels, les sauvegardes et l'audit.",
@@ -948,17 +948,17 @@ export const translations = {
           "Un test automatique vérifie que le SQL n'existe que dans datos/ et le réseau que dans adaptadores/."
         ]
       },
-      "streamchat": {
-        "tagline": "Chat de groupe en temps réel avec « est en train d'écrire… », sur des microservices",
-        "role": "Développement en équipe",
-        "summary": "Chat de groupe en temps réel avec indicateur « est en train d'écrire… », construit sous forme de 7 microservices Java qui communiquent par RabbitMQ et Apache Kafka. Tout démarre avec Docker Compose et a été déployé sur AWS.",
-        "highlights": [
+      streamchat: {
+        tagline: "Chat de groupe en temps réel avec « est en train d'écrire… », sur des microservices",
+        role: "Développement en équipe",
+        summary: "Chat de groupe en temps réel avec indicateur « est en train d'écrire… », construit sous forme de 7 microservices Java qui communiquent par RabbitMQ et Apache Kafka. Tout démarre avec Docker Compose et a été déployé sur AWS.",
+        highlights: [
           "L'indicateur de saisie disparaît environ 4 secondes après l'arrêt de la frappe ; lors d'un test, 527 événements de frappe n'ont produit que 44 transitions grâce au debounce.",
           "Si une réplique de chat_api tombe, Nginx réessaie sur l'autre : lors du test, 100 messages sur 100 sont arrivés dans l'ordre.",
           "Si Kafka tombe, le message attend dans la file RabbitMQ et arrive au retour.",
           "531 tests unitaires pour environ 7 000 lignes de Java."
         ],
-        "architecture": [
+        architecture: [
           "7 services : chat_api, chat_backend, audit_bridge, analytics_service, typing_api, typing_processor et status_backend.",
           "Le message et la frappe ne partagent que le navigateur et Nginx, qui fait aussi office de passerelle.",
           "L'audit part du même RabbitMQ qui livre le message ; si Kafka tombe, le chat continue donc de fonctionner.",
@@ -966,17 +966,17 @@ export const translations = {
           "Docker Compose avec 16 conteneurs ; déploiement sur AWS EC2 t3.large avec Ubuntu 24.04."
         ]
       },
-      "pulso": {
-        "tagline": "Application web de bien-être étudiant : bilan quotidien, statistiques et respiration guidée",
-        "role": "Bilan quotidien, accueil et Bienestar U, avec leurs tests",
-        "summary": "Application web de bien-être étudiant réalisée avec Angular 21, en équipe de trois. Elle permet d'enregistrer un bilan quotidien, de consulter l'historique et les statistiques, de programmer des rappels, de faire des exercices de respiration et de trouver les services de Bienestar U.",
-        "highlights": [
+      pulso: {
+        tagline: "Application web de bien-être étudiant : bilan quotidien, statistiques et respiration guidée",
+        role: "Bilan quotidien, accueil et Bienestar U, avec leurs tests",
+        summary: "Application web de bien-être étudiant réalisée avec Angular 21, en équipe de trois. Elle permet d'enregistrer un bilan quotidien, de consulter l'historique et les statistiques, de programmer des rappels, de faire des exercices de respiration et de trouver les services de Bienestar U.",
+        highlights: [
           "Bilan quotidien en 6 étapes : humeur, sommeil, eau, exercice, stress et résumé.",
           "Accueil avec progression du jour, compteur d'eau, série et alerte empathique après 3 jours d'humeur « Très mal ».",
           "Bienestar U : services de l'université avec filtre par catégorie et bouton de contact.",
           "39 fichiers de test et environ 270 tests avec Vitest, dont 4 d'intégration."
         ],
-        "architecture": [
+        architecture: [
           "Code séparé en pages/ (22 écrans), domain/ (composants réutilisables par thème), models/ (interfaces et fonctions partagées, comme le calcul de la série) et guards/.",
           "État avec Signals et formulaires réactifs ; les composants communiquent via @Input et @Output.",
           "Deux guards dans Angular Router : 18 routes exigent une session et 4 ne s'ouvrent que sans session.",
@@ -984,44 +984,44 @@ export const translations = {
         ]
       },
       "one-game": {
-        "tagline": "Réplique du jeu de cartes UNO classique pour 2 à 4 joueurs, avec des bots",
-        "role": "Projet Full Stack",
-        "summary": "Une réplique complète et fidèle du jeu de cartes UNO classique, développée avec Next.js 15, TypeScript et Tailwind CSS. Elle inclut un support pour 2-4 joueurs (avec IA pour les bots), toutes les cartes spéciales (+2, +4, Passer, Inverser et Joker), des animations 3D fluides et un design visuel marquant avec effet glassmorphism et fond galactique.",
-        "highlights": [
+        tagline: "Réplique du jeu de cartes UNO classique pour 2 à 4 joueurs, avec des bots",
+        role: "Projet Full Stack",
+        summary: "Une réplique complète et fidèle du jeu de cartes UNO classique, développée avec Next.js 15, TypeScript et Tailwind CSS. Elle inclut un support pour 2-4 joueurs (avec IA pour les bots), toutes les cartes spéciales (+2, +4, Passer, Inverser et Joker), des animations 3D fluides et un design visuel marquant avec effet glassmorphism et fond galactique.",
+        highlights: [
           "Support pour 2 à 4 joueurs, avec IA pour les bots.",
           "Toutes les cartes spéciales : +2, +4, Passer, Inverser et Joker.",
           "Animations 3D fluides et design avec effet glassmorphism et fond galactique."
         ],
-        "architecture": []
+        architecture: []
       },
-      "codex": {
-        "tagline": "Jeu vidéo 2D d'action : un antivirus humanoïde parcourt le cyberespace",
-        "role": "Équipe de 3",
-        "summary": "Jeu vidéo 2D d'action, d'aventure et de tir réalisé avec Unity 6, en équipe de trois. Le protagoniste est CÓDIGO-7, un antivirus humanoïde qui parcourt un cyberespace, guidé par LUMA, face à l'antagoniste ERASER-Ω.",
-        "highlights": [
+      codex: {
+        tagline: "Jeu vidéo 2D d'action : un antivirus humanoïde parcourt le cyberespace",
+        role: "Équipe de 3",
+        summary: "Jeu vidéo 2D d'action, d'aventure et de tir réalisé avec Unity 6, en équipe de trois. Le protagoniste est CÓDIGO-7, un antivirus humanoïde qui parcourt un cyberespace, guidé par LUMA, face à l'antagoniste ERASER-Ω.",
+        highlights: [
           "Déplacements : courir, sauter, s'accroupir et dash avec brève invincibilité ; clavier et manette.",
           "Quatre types d'ennemis : statique, de patrouille, tireur de projectiles et au corps à corps.",
           "5 améliorations jusqu'au niveau 5, achetées avec les données collectées.",
           "8 scènes de tutoriel et le Niveau 1 (Disque dur), avec jusqu'à 5 emplacements de sauvegarde."
         ],
-        "architecture": [
+        architecture: [
           "Environ 5 600 lignes de C# dans 54 scripts, organisés en Player, Enemies, Upgrades, UI, Systems, Tutorial et Interactables.",
           "Singletons persistants entre les scènes (TutorialManager et DataManager) et événements Unity pour signaler la collecte d'une donnée.",
           "Améliorations sous forme de ScriptableObjects, un par amélioration ; PlayerPrefs pour les emplacements de sauvegarde, la monnaie et les niveaux d'amélioration.",
           "Input System avec des actions créées par code ; graphismes avec Universal Render Pipeline 2D."
         ]
       },
-      "kuntur": {
-        "tagline": "Réseau d'entreprise de 5 villes avec OSPF, services et 4G",
-        "role": "Conception du réseau",
-        "summary": "Réseau d'entreprise de KUNTUR Logística pour cinq villes, simulé dans Cisco Packet Tracer 9.0.1 et configuré avec Cisco IOS en ligne de commande. Il était d'abord linéaire, puis est passé à une topologie en anneau, à la demande du professeur.",
-        "highlights": [
+      kuntur: {
+        tagline: "Réseau d'entreprise de 5 villes avec OSPF, services et 4G",
+        role: "Conception du réseau",
+        summary: "Réseau d'entreprise de KUNTUR Logística pour cinq villes, simulé dans Cisco Packet Tracer 9.0.1 et configuré avec Cisco IOS en ligne de commande. Il était d'abord linéaire, puis est passé à une topologie en anneau, à la demande du professeur.",
+        highlights: [
           "OSPF entre les cinq sites, avec redistribution de routes statiques.",
           "Serveurs indépendants par ville, avec site web d'entreprise et service de messagerie (SMTP et POP3).",
           "Réseau sans fil avec points d'accès et antennes 4G avec leur Central Office et leur sous-réseau propre dans chaque ville, plus des caméras de surveillance IoT.",
           "Dans la version finale, IP et passerelle statiques sur tous les appareils (DHCP au départ)."
         ],
-        "architecture": [
+        architecture: [
           "Topologie : d'abord linéaire, chaque ville reliée à la plus proche pour des raisons de budget ; puis en anneau.",
           "Liaisons WAN séries entre les routeurs des cinq villes, par exemple R-MOCOA, R-CALI et R-ARMENIA.",
           "Adressage : LAN de classe B et WAN de classe A.",
@@ -1030,20 +1030,20 @@ export const translations = {
       }
     },
     projectMetrics: {
-      "tests": "tests",
-      "ciWinUbuntu": "Windows + Ubuntu",
-      "linesOfCode": "lignes de code",
-      "microservices": "microservices",
-      "orderedMessages": "messages dans l'ordre avec une réplique en panne",
-      "screens": "écrans",
-      "csharpScripts": "scripts C#",
-      "upgrades": "améliorations",
-      "tutorials": "tutoriels",
-      "sites": "sites",
-      "routing": "routage",
-      "topology": "topologie"
+      tests: "tests",
+      ciWinUbuntu: "Windows + Ubuntu",
+      linesOfCode: "lignes de code",
+      microservices: "microservices",
+      orderedMessages: "messages dans l'ordre avec une réplique en panne",
+      screens: "écrans",
+      csharpScripts: "scripts C#",
+      upgrades: "améliorations",
+      tutorials: "tutoriels",
+      sites: "sites",
+      routing: "routage",
+      ringTopology: "Topologie en anneau"
     },
-   experience: {
+    experience: {
       timelineTitle: 'Parcours',
       stackTitle: 'Stack technologique',
       stackIntro: 'Maitrise des technologies modernes pour developper des applications web completes et evolutives.',

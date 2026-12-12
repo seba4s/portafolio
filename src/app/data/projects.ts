@@ -7,8 +7,8 @@ export interface Project {
   name: string; // no se traduce
   featured: boolean;
   stack: string[]; // nombres de tecnologías, no se traducen
-  /** `value` es literal e independiente del idioma; `labelKey` es una ruta en `translations[lang]`. */
-  metrics: { value: string; labelKey: string }[];
+  /** `value` es literal e independiente del idioma y es opcional (sin él, solo se muestra el label traducido); `labelKey` es una ruta en `translations[lang]`. */
+  metrics: { value?: string; labelKey: string }[];
   links: { repo?: string; demo?: string };
   /** `accent` es un color CSS (referencia a token) para las portadas diseñadas. */
   cover: { image?: string; accent: string };
@@ -66,8 +66,7 @@ export const PROJECTS: Project[] = [
     slug: 'one-game',
     name: 'ONE GAME',
     featured: false,
-    // "AI" es neutral entre idiomas; el antiguo tag traducible sigue en projects.aiTag.
-    stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'AI'],
+    stack: ['Next.js 15', 'TypeScript', 'Tailwind CSS'],
     metrics: [],
     links: {
       repo: 'https://github.com/seba4s/ONE-GAME.git',
@@ -96,7 +95,7 @@ export const PROJECTS: Project[] = [
     metrics: [
       { value: '5', labelKey: 'projectMetrics.sites' },
       { value: 'OSPF', labelKey: 'projectMetrics.routing' },
-      { value: 'Ring', labelKey: 'projectMetrics.topology' },
+      { labelKey: 'projectMetrics.ringTopology' },
     ],
     links: {},
     cover: { accent: 'var(--accent)' },
