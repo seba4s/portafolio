@@ -305,14 +305,15 @@
 }
 
 /*
- * En la vista isométrica los laterales tapan parte de un outline exterior, así que el anillo lima
- * también se dibuja dentro de la cara (con un filete oscuro para separarlo de keycaps claros).
+ * En la vista isométrica los laterales tapan parte de un outline exterior, así que el anillo de foco
+ * (lima en oscuro, oliva en claro) también se dibuja dentro de la cara, con un filete del color de
+ * fondo para separarlo del keycap.
  */
 .kb-key:focus-visible .kb-cap {
-  outline: 3px solid var(--accent);
+  outline: 3px solid var(--focus);
   outline-offset: 1px;
   box-shadow:
-    inset 0 0 0 3px var(--accent),
+    inset 0 0 0 3px var(--focus),
     inset 0 0 0 5px var(--bg);
 }
 

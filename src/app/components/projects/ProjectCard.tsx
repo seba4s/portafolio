@@ -41,7 +41,7 @@ export function ProjectCard({ project, index, onOpen, className = '', coverClass
       whileInView={reduced ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: DURATION.section, ease: EASE, delay: (index % 3) * 0.08 }}
-      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-[translate] duration-300 ease-out hover:-translate-y-1 has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-4 has-[[data-card-trigger]:focus-visible]:outline-accent ${className}`}
+      className={`group relative flex cursor-pointer flex-col overflow-hidden rounded-[1.75rem] border border-line bg-surface transition-[translate] duration-300 ease-out hover:-translate-y-1 has-[[data-card-trigger]:focus-visible]:outline-2 has-[[data-card-trigger]:focus-visible]:outline-offset-4 has-[[data-card-trigger]:focus-visible]:outline-focus ${className}`}
     >
       {/* Al pasar el puntero: la tarjeta sube (`translate`, compatible con el transform de motion) y aparece un filo lima (opacidad). */}
       <span
