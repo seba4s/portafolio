@@ -3,6 +3,8 @@
 /* Design tokens: values mirror src/app/design/tokens.ts */
 :root {
   --font-size: 16px;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
   --bg: #0B0B0C;
   --surface: #151517;
   --fg: #F2F2EC;
