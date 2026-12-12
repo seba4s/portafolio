@@ -80,6 +80,8 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
   }
 
   const go = (id: string) => {
+    // Lenis ignora scrollTo mientras está detenido: reanudar antes de desplazar.
+    lenis?.start()
     onClose()
     scrollToSection(id)
   }
@@ -153,10 +155,9 @@ export function MenuOverlay({ open, onClose }: MenuOverlayProps) {
         <button
           type="button"
           onClick={toggleTheme}
-          aria-label={t.nav.theme}
           className="rounded-full border border-line px-4 py-1.5 font-mono text-xs text-fg transition-colors hover:bg-surface"
         >
-          {t.nav.theme}: {theme === 'dark' ? 'dark' : 'light'}
+          {t.nav.theme}: {t.theme[theme]}
         </button>
       </div>
     </motion.div>
